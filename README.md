@@ -1,9 +1,9 @@
 # A Knotted Dent Can Stop Elastic Energy Minimizers from Satisfying the Euler-Lagrange Equation
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/TCJXW.DVLGB  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25646632  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25653317  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25646631
 
 ## Abstract
@@ -14,12 +14,18 @@ In nonlinear elasticity the stored energy W(A) tends to infinity as det A → 0�
 
 Lean 4 source: https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/tree/main/lean (see the [claim map](lean/CLAIM_MAP.tsv) and [proof guide](lean/WHAT_TO_READ.md)). Lean 4 and `nanoda` 0.4.32 checked the proofs. The three statements checked by `lake comparator` are Theorems 1.1 and 1.2 and their applications to both model densities. Each uses Ball’s spatial existence theorem, the degree formula, vector coarea and Palais’s extension theorem. Under the assumptions of Theorem 1.1, every admissible deformation with energy at most the minimum plus one has stress outside local L¹ and a smooth compactly supported test with a nonintegrable stress pairing. Under the assumptions of Theorem 1.2, the attained minimum is strictly below the finite Lipschitz infimum. The same body and displacement work when the hypotheses overlap. The library separately proves the planar example of Proposition 3.1 given Ball’s planar existence theorem and scalar coarea. The multiplicity result uses the area formula of Marcus and Mizel. The additional equilibrium identities for the two models use Ball’s stationarity theorem. These published results are passed as theorem parameters. They are not proved in this package. The [Lean README](lean/README.md) lists these inputs and explains the continuous representative and boundary trace conventions. The proof library declares no custom axioms.
 
+Theorem numbers as in version 2 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_elastic_minimizers_euler_lagrange/
+
 ## Contents
 
-- `paper/elastic_minimizers_euler_lagrange_v1.pdf`: the paper (v1, 13 pages).
-- `paper/elastic_minimizers_euler_lagrange_v1.tex`: its LaTeX source.
+- `paper/elastic_minimizers_euler_lagrange_v2.pdf`: the paper (v2, 13 pages).
+- `paper/elastic_minimizers_euler_lagrange_v2.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -31,9 +37,9 @@ Lean 4 source: https://github.com/david44hello/paper_elastic_minimizers_euler_la
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 04:27:02 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981641** (`2026-12-26 04:40:55 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 04:27:02 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981641** (`2026-12-26 04:40:55 UTC`)
 
-- **`v1.01`** — [`timestamps/v1.01/TIMESTAMP_PROOF.md`](timestamps/v1.01/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.01/SHA256SUMS.txt`](timestamps/v1.01/SHA256SUMS.txt) (174 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 08:55:21 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 08:55 UTC`)
+- **`v1.01`** — [`timestamps/v1.01/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/blob/main/timestamps/v1.01/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.01/SHA256SUMS.txt`](https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/blob/main/timestamps/v1.01/SHA256SUMS.txt) (174 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 08:55:21 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 08:55 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

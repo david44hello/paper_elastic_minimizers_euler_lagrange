@@ -1,0 +1,465 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={A Knotted Dent Can Stop Elastic Energy Minimizers from Satisfying the Euler-Lagrange Equation},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\clos}[1]{\overline{#1}}
+\newcommand{\bv}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\essinf}{ess\,inf}
+\setlist[enumerate,1]{label=\textup{(\roman*)}}
+
+\title[Elastic Minimizers Need Not Satisfy the Euler--Lagrange Equation]{A Knotted Dent Can Stop Elastic Energy Minimizers from Satisfying the Euler--Lagrange Equation}
+\author{Dave Goel}
+\subjclass[2020]{Primary 74B20; Secondary 49K20, 74G65, 57K10}
+\keywords{nonlinear elasticity, energy minimizers, Euler--Lagrange equation, polyconvexity, Lavrentiev phenomenon, trefoil knot}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25646632}{December 26, 2026, 04:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/TCJXW.DVLGB}{mathpreprints.org/TCJXW.DVLGB}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+In nonlinear elasticity the stored energy $W(A)$ tends to infinity as $\det A\to0^+$, and it has been open whether energy minimizers satisfy the weak form of the equilibrium equations. This is Problem~5 in Ball's list of open problems in elasticity (2002). We answer it in the negative for the pure displacement problem in three dimensions and for a range of stored energies with polynomial growth in $A$ and $A^{-1}$. The body is diffeomorphic to a ball, but it is not a round ball, and the boundary data are smooth and extend to a diffeomorphism of the closed body onto its image. The examples include isotropic, frame-indifferent and polyconvex stored energies such as $W(A)=|A|^p+|\operatorname{cof} A|^p+(\det A)^{-s}$ with any $p>3$ and $\frac1{p-2}\le s<\frac p{p-2}$. Minimizers exist, but the Piola--Kirchhoff stress of every minimizer fails to be locally integrable, so for some test functions the integral in the weak equation does not exist as a finite Lebesgue integral. The Jacobian of a minimizer is not bounded away from zero, which answers Problem~6 of the same list in the negative, and no homeomorphism has energy close to the minimum. For $1\le s<\frac p{p-2}$ and bodies of the same kind, the infimum of the energy over Lipschitz deformations is strictly larger than the minimum, although all deformations of finite energy are continuous. The body is a ball with a knotted dent that almost closes up, and the boundary data untie the knot.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/TCJXW.DVLGB}{mathpreprints.org/TCJXW.DVLGB} and \href{https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 04:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25646632}{doi:10.5281/zenodo.25646632} (latest \href{https://doi.org/10.5281/zenodo.25646631}{25646631}) \textperiodcentered{} \href{https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+A homogeneous elastic body occupies a bounded Lipschitz domain $\Omega\subset\R^3$. A deformation $y\colon\Omega\to\R^3$ has the energy
+\[
+I(y)=\int_\Omega W(Dy(x))\dd x .
+\]
+The stored energy $W\ge0$ is $C^1$ on the matrices with positive determinant, $W(A)\to\infty$ as $\det A\to0^+$, and $W(A)=\infty$ if $\det A\le0$. For a given displacement $\bar y$ of the boundary, put
+\begin{equation}\label{eq:adm}
+\cA=\{\,y\in W^{1,1}(\Omega;\R^3): I(y)<\infty,\ y=\bar y\ \text{on }\partial\Omega\,\},
+\end{equation}
+where the boundary values are taken in the sense of traces. So $\det Dy>0$ almost everywhere for $y\in\cA$.
+If $W$ is polyconvex, that is, a convex function of $A$, its cofactor matrix $\cof A$ and $\det A$, and if it grows fast enough, then $I$ attains its minimum on $\cA$ as soon as $\cA$ is not empty. This is Ball's existence theorem \cite{Ball1977}. A minimizer should satisfy the weak form of the equilibrium equations
+\begin{equation}\label{eq:EL}
+\int_\Omega DW(Dy):D\varphi\dd x=0\qquad\text{for all }\varphi\in C^\infty(\clos\Omega;\R^3)\text{ with }\varphi=0\text{ on }\partial\Omega .
+\end{equation}
+Here $DW(Dy)$ is the Piola--Kirchhoff stress. But $W(Dy+\tau D\varphi)$ cannot be controlled by $W(Dy)$ where $\det Dy$ is small. Antman \cite{Antman1976} pointed out this difficulty and overcame it for one-dimensional problems. Ball \cite{Ball2002} asked:
+\begin{quote}
+\emph{Problem 5. Prove or disprove that, under reasonable growth conditions on $W$, global or suitably defined local minimizers of $I$ satisfy the weak form (2.4) of the Euler--Lagrange equation.}
+\end{quote}
+Equation (2.4) of \cite{Ball2002} is \eqref{eq:EL} if the displacement is prescribed on the whole boundary. Problem~6 asks the same for the bound $\det Dy\ge\eps>0$ almost everywhere.
+
+\subsection{Results}
+We use the following hypotheses, with exponents $p$, $q$, $s$ and constants $c_0,C_0>0$. Here $\bv{\cdot}$ is the Euclidean norm of a matrix, $A:B=\operatorname{tr}(A^TB)$, and $\cof A$ is the derivative of $\det$ at $A$, so $A^{-1}=(\cof A)^T/\det A$ if $\det A\ne0$. Sobolev maps with exponent larger than the dimension are always represented by their continuous representatives.
+\begin{enumerate}[label=\textup{(W\arabic*)}]
+\item $W\colon\R^{3\times3}\to[0,\infty]$ is polyconvex, finite and $C^1$ on $\{\det A>0\}$, equal to $\infty$ on $\{\det A\le0\}$, and $W(A)\to\infty$ as $\det A\to0^+$.
+\item If $\det A>0$, then
+\[
+c_0\bigl(|A|^p+|\cof A|^q+(\det A)^{-s}\bigr)-C_0\le W(A)\le C_0\bigl(1+|A|^p+|\cof A|^p+(\det A)^{-s}\bigr).
+\]
+\item If $\det A>0$, then $|DW(A)|\ge c_0(\det A)^{-s-1}|\cof A|-C_0(1+W(A))$.
+\end{enumerate}
+The model energies are
+\begin{equation}\label{eq:models}
+W(A)=|A|^p+|\cof A|^p+(\det A)^{-s}\ \ (q=p),\qquad W(A)=|A|^p+(\det A)^{-s}\ \ (q=p/2)
+\end{equation}
+for $\det A>0$, and $W(A)=\infty$ for $\det A\le0$. They are isotropic, frame-indifferent and polyconvex. Both satisfy (W2), the second one because $|\cof A|\le|A|^2$. Both satisfy (W3): the derivative of $(\det A)^{-s}$ is $-s(\det A)^{-s-1}\cof A$, the derivative of $|A|^p$ is bounded by $C(1+|A|^p)$, and the derivative of $|\cof A|^p$, which occurs only in the first energy, is bounded by $C|\cof A|^{p-1}|A|\le C(|A|^p+|\cof A|^p)$.
+
+\begin{theorem}\label{thm:main}
+Let $p>3$, $2<q\le p$ and
+\begin{equation}\label{eq:range}
+\frac1{q-2}\le s<\frac p{p-2},
+\end{equation}
+and let $W$ satisfy \textup{(W1)--(W3)}. There are a bounded smooth domain $\Omega\subset\R^3$ that is diffeomorphic to a ball, and an orientation-preserving diffeomorphism $h$ from $\clos\Omega$ onto its image in $\R^3$, such that for the boundary data $\bar y=h|_{\partial\Omega}$ the following holds.
+\begin{enumerate}
+\item $I$ attains its minimum on $\cA$.
+\item $DW(Dy)\notin L^1_{\mathrm{loc}}(\Omega)$ for every minimizer $y$, and for every $y\in\cA$ with $I(y)\le\min_{\cA}I+1$. So for each such $y$ there is $\varphi\in C_c^\infty(\Omega;\R^3)$ for which $DW(Dy):D\varphi$ is not integrable, and the integral in \eqref{eq:EL} does not exist as a finite Lebesgue integral.
+\item $\essinf_\Omega\det Dy=0$ for every $y$ as in \textup{(ii)}, and no such $y$ is a homeomorphism of $\clos\Omega$ onto its image.
+\end{enumerate}
+\end{theorem}
+
+For the first energy in \eqref{eq:models} the range is $\frac1{p-2}\le s<\frac p{p-2}$, for every $p>3$. For the second one let $p>3+\sqrt5$. Then the range is $\frac2{p-4}\le s<\frac p{p-2}$, and it is not empty.
+
+The second half of (ii) follows from the first. If $DW(Dy):D\varphi$ were integrable for all $\varphi\in C_c^\infty$, take $\varphi(x)=\eta(x)x_je_i$ with a cut-off function $\eta$ that equals $1$ on a given compact set. Then every component of $DW(Dy)$ would be locally integrable.
+
+\begin{theorem}[Lavrentiev phenomenon]\label{thm:lav}
+Let $p>3$ and $1\le s<\frac p{p-2}$, and let $W$ satisfy \textup{(W1)} and \textup{(W2)} with some $1<q\le p$. There are a bounded smooth domain $\Omega\subset\R^3$ that is diffeomorphic to a ball, and an orientation-preserving diffeomorphism $h$ from $\clos\Omega$ onto its image, such that for the boundary data $\bar y=h|_{\partial\Omega}$ the minimum of $I$ on $\cA$ exists and
+\[
+\min_{\cA}I<\inf\{\,I(y): y\in\cA\ \text{is Lipschitz}\,\}<\infty .
+\]
+If the hypotheses of Theorem~\textup{\ref{thm:main}} hold as well, then the same pair $\Omega$, $h$ can be used in both theorems.
+\end{theorem}
+
+All deformations in $\cA$ are continuous here, since $p>3$. Section~\ref{sec:plane} contains an elementary example in the plane, where the boundary data are the polynomial map $(x_1,x_1^2x_2)$ on a square. It shows the mechanism on one page. There $\bar y$ is not one-to-one, and to avoid this is the purpose of the knots.
+
+\subsection{Comments}
+\paragraph{Which equations remain.} Ball \cite{Ball1984}, \cite[Theorem~2.3]{Ball2002} showed that minimizers satisfy two other first-order conditions if $|DW(A)A^T|$ and $|A^TDW(A)|$, respectively, are bounded by $K(W(A)+1)$. They come from variations in the image and in the domain:
+\begin{equation}\label{eq:EM}
+\int_\Omega[DW(Dy)Dy^T]:(D\psi)(y)\dd x=0,\qquad \int_\Omega[W(Dy)\mathbf 1-Dy^TDW(Dy)]:D\varphi\dd x=0 .
+\end{equation}
+Here $\mathbf 1$ is the identity matrix, $\psi\in C^1(\R^3;\R^3)$ is bounded with bounded derivatives and $\psi(y)=0$ on $\partial\Omega$, and $\varphi\in C^1_c(\Omega;\R^3)$. The two model energies \eqref{eq:models} have both bounds, as one sees by differentiating $W((\mathbf 1+\tau H)A)$ and $W(A(\mathbf 1+\tau H))$ at $\tau=0$. So for the model energies the minimizers in Theorem~\ref{thm:main} satisfy \eqref{eq:EM}, but not \eqref{eq:EL}. For general $W$ with (W1)--(W3) we do not claim \eqref{eq:EM}. Bauman, Owen and Phillips \cite{BOP} showed, for a class of strongly elliptic stored energies of the form $g(A)+h(\det A)$, that a solution of the second identity in \eqref{eq:EM} which is of class $C^{1,\beta}$ is a smooth solution of the Euler--Lagrange equation and that its Jacobian is bounded away from zero; see also \cite[Section~2.4]{Ball2002}.
+
+\paragraph{Related work.} In one dimension Ball and Mizel \cite{BallMizel1985} found minimizers of integrals $\int f(x,u,u')\dd x$ that do not satisfy the Euler--Lagrange equation. For Theorem~\ref{thm:lav} recall Problem~4 of \cite{Ball2002}: can the Lavrentiev phenomenon occur if all deformations of finite energy are continuous? The answer yes is due to Foss \cite{Foss2003} and to Foss, Hrusa and Mizel \cite{FHM2003,FHM2003b} in two dimensions, for a sector of a disc with a container condition, and to Almi, Kr\"omer and Molchanova \cite{AKM} in dimensions two and three. In \cite{AKM} the body consists of two separate pieces, the displacements prescribed on a part of the boundary bring them into a crossing position, and the Ciarlet--Ne\v cas condition is imposed. In \cite[Remark~3.1]{AKM} the authors suggest a modification with a connected body, without a proof of the gap for it. In \cite{AKM} the low energy is also reached by squeezing a cross-section of the body. For the neo-Hookean energy in dimension three, where $p=2$ and deformations of finite energy need not be continuous, Barchiesi, Henao, Mora-Corral and Rodiac \cite{BHMR} found a Lavrentiev gap that is caused by a singularity of dipole type. In dimension three the exponents in \cite{AKM} are $3<p<4$ and $2<s<\frac p{p-2}$. Theorem~\ref{thm:lav} covers all $p>3$ and $1\le s<\frac p{p-2}$, and it adds that the phenomenon occurs for a smooth connected body that is diffeomorphic to a ball, with displacements prescribed on the whole boundary that extend to a diffeomorphism, and without a separate condition of injectivity. Problem~8 of \cite{Ball2002}, on uniqueness of smooth equilibria, was recently answered by Hor\'ak and Kru\v z\'\i k \cite{HK}. They mention Problem~5 as open.
+
+\paragraph{What is not claimed.} The body $\Omega$ is diffeomorphic to a ball, but it is not a round ball. Its shape depends on $W$. We say nothing about small boundary displacements. Theorem~\ref{thm:main} does not exclude that \eqref{eq:EL} holds for all minimizers if $W$ grows faster near $\det A=0$ or if other growth conditions are imposed.
+
+\subsection{Idea of the proof}
+Take a ball without a tube around a trefoil knot. There is a map $Y_0$ onto a ball without a tube around a round circle that is a diffeomorphism near the tube and has finite energy: it squeezes a surface to a curve (Section~\ref{sec:pinch}). Now open the tube by an angular gap of half-width $e$ and connect it to the outer sphere. The body becomes a ball with a knotted dent, and the boundary data of $Y_0$ extend to a diffeomorphism (Section~\ref{sec:bodies}). The map $Y_0$ still has bounded energy as $e\to0$. For a homeomorphism with these boundary values short arcs over the gap have long preimages, and we show that its energy tends to infinity as $e\to0$.
+
+Let $y$ have low energy, and look at the flat discs that span the unknotted tube at different heights. For most of them the preimage of the part of the boundary over the gap is short. Let $D$ be one of these. If every point of $D$ were enclosed by arbitrarily small circles with short preimages, then one could construct an approximate lift of $D$: a map of a disc into the complement of the knot whose boundary is homotopic to a longitude. This is impossible, because the longitude of a trefoil is not contractible in the complement. So $D$ contains a point $z_*$ such that the preimages of all small circles that enclose $z_*$ have length at least $c$ (Section~\ref{sec:lift}). Sets of length at least $c$ are mapped into circles of length $2\pi\rho$, for all small $\rho$, and H\"older's inequality shows that $\int(\det Dy)^{-s-1}|\cof Dy|$ diverges (Section~\ref{sec:proof}).
+
+\section{Deformations of finite energy}\label{sec:prelim}
+
+We collect facts on continuous maps $Y\colon\R^3\to\R^3$ of the following kind.
+\begin{equation}\label{eq:classY}
+Y\in W^{1,p}_{\mathrm{loc}}(\R^3;\R^3),\ p>3,\quad \det DY>0\ \text{a.e.},\quad Y=\mathrm{id}\ \text{outside a ball }B .
+\end{equation}
+Such a map has Lusin's property (N), and the area formula holds \cite{MarcusMizel,MSZ}. It has degree $1$, so it is onto.
+
+\begin{lemma}\label{lem:monotone}
+Let $Y$ be as in \eqref{eq:classY}.
+\begin{enumerate}
+\item $Y$ is one-to-one almost everywhere: almost every $z$ has exactly one preimage. For measurable $E$ we have $\int_E\det DY\dd x=|Y(E)|$.
+\item The preimage $Y^{-1}(S)$ of every nonempty compact connected set $S$ is nonempty, compact and connected.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By the area formula and the degree formula \cite{FonsecaGangbo}, $\int_{\R^3}f(z)N(z)\dd z=\int f(Y)\det DY\dd x=\int f(z)\dd z$ for all $f\in C_c(\R^3)$, where $N(z)$ is the number of preimages of $z$. So $N=1$ a.e.
+
+(ii) $Y$ is proper and onto, so $Y^{-1}(S)$ is compact and not empty. First let $S=\{z\}$ and suppose $Y^{-1}(z)=F_1\cup F_2$ with disjoint nonempty compact sets. Choose disjoint bounded open sets $U_i\supset F_i$ and an open ball $b$ around $z$ with $Y^{-1}(\clos b)\subset U_1\cup U_2$. The degree $d_i$ of $Y$ on $U_i$ with respect to points of $b$ is constant, and $d_i|b|=\int_{U_i\cap Y^{-1}(b)}\det DY\dd x>0$, since $U_i\cap Y^{-1}(b)$ is open and not empty. So $d_i\ge1$ and $d_1+d_2\ge2$, but the degree of $Y$ is $1$. Hence preimages of points are connected. For general $S$ suppose $Y^{-1}(S)=F_1\cup F_2$ as before. The compact sets $Y(F_1)$, $Y(F_2)$ cover $S$, so they have a common point $z$. Then $Y^{-1}(z)$ meets $F_1$ and $F_2$ and is not connected, a contradiction.
+\end{proof}
+
+We write $\HH^1$ for the one-dimensional Hausdorff measure. A connected compact set $G$ satisfies $\diam G\le\HH^1(G)$. For $z'\in\R^2$ consider
+\[
+\Psi_{z'}(x)=\bigl(Y_3(x),\,|(Y_1(x),Y_2(x))-z'|\bigr)\in\R^2,\qquad J_{z'}=|\nabla(\Psi_{z'})_1\times\nabla(\Psi_{z'})_2| .
+\]
+Quotients by $J_{z'}$ are only used where $J_{z'}>0$. By the next lemma the rest is a null set, and by its part (ii) it meets almost every level set of $\Psi_{z'}$ in a set with $\HH^1$-measure zero.
+
+\begin{lemma}\label{lem:coarea}
+Let $Y$ be as in \eqref{eq:classY}, $d=\det DY$, and let $\Omega\subset B$ be open.
+\begin{enumerate}
+\item $0<J_{z'}\le|\cof DY|$ almost everywhere.
+\item For measurable $f\ge0$ on $\Omega$, $\displaystyle\int_\Omega fJ_{z'}\dd x=\int_{\R}\int_0^\infty\Bigl(\int_{\Omega\cap\Psi_{z'}^{-1}(t,\rho)}f\dd\HH^1\Bigr)\dd\rho\dd t$.
+\item Let $V\subset\R^3$ be a Borel set, and let $m_V(t,\rho)$ be the length of the part of the circle $\{z_3=t,\ |(z_1,z_2)-z'|=\rho\}$ in $V$. Then for almost all $(t,\rho)\in\R\times(0,\infty)$
+\[
+\int_{\Omega\cap Y^{-1}(V)\cap\Psi_{z'}^{-1}(t,\rho)}\frac d{J_{z'}}\dd\HH^1\le m_V(t,\rho)\le2\pi\rho .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The set of all $x$ with $(Y_1(x),Y_2(x))=z'$ is a null set, because its image is a null set and $\det DY>0$ a.e. Outside this set $\nabla(\Psi_{z'})_2=w_1\nabla Y_1+w_2\nabla Y_2$ with a unit vector $(w_1,w_2)$, almost everywhere. So $J_{z'}$ is the length of a linear combination, with a unit vector of coefficients, of the rows of $\cof DY$. It is positive where $d>0$, because the rows of $DY$ are linearly independent there. (ii) The map $\Psi_{z'}$ is continuous and in $W^{1,p}_{\mathrm{loc}}$ with $p>2$, so the coarea formula of Mal\'y, Swanson and Ziemer \cite{MSZ} applies. (iii) For a Borel set $E\subset\R\times(0,\infty)$ apply (ii) with $f=d/J_{z'}$ on $Y^{-1}(V)\cap\Psi_{z'}^{-1}(E)$. By Lemma~\ref{lem:monotone}(i)
+\[
+\int_E\int_{\Omega\cap Y^{-1}(V)\cap\Psi_{z'}^{-1}(t,\rho)}\frac d{J_{z'}}\dd\HH^1\dd\rho\dd t\le\bigl|\{z\in V:(z_3,|(z_1,z_2)-z'|)\in E\}\bigr|=\int_Em_V\dd\rho\dd t. \qedhere
+\]
+\end{proof}
+
+\section{An elementary example in the plane}\label{sec:plane}
+
+\begin{proposition}\label{prop:plane}
+Let $\Omega=(-1,1)^2$, $\bar y(x)=(x_1,x_1^2x_2)$ and $W(A)=|A|^p+(\det A)^{-s}$ for $2\times2$ matrices with $\det A>0$, and $W(A)=\infty$ if $\det A\le0$, where $p>2$ and $0<s<\frac12$. Let $I$ and $\cA$ be defined as in the introduction, for maps from $\Omega$ to $\R^2$. Then $I$ attains its minimum on $\cA$, and every $y\in\cA$ has the following properties.
+\begin{enumerate}
+\item $DW(Dy)\notin L^1_{\mathrm{loc}}(\Omega)$.
+\item Let $\varphi=(0,\varphi_2)\in C_c^\infty(\Omega;\R^2)$ and $\varphi_2(x)\ne0$ at a point $x$ with $y_1(x)=0$. Then $I(y+\tau\varphi)=\infty$ for all $\tau\ne0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The map $\bar y$ itself has finite energy, since $\det D\bar y=x_1^2$ and $2s<1$. So $\cA$ is not empty and a minimizer exists \cite{Ball1977}. Let $R=\{|z_1|<1,\ |z_2|<z_1^2\}$. The boundary values $\bar y$ have degree $1$ with respect to points of $R$ and $0$ with respect to points outside $\clos R$. As in Lemma~\ref{lem:monotone}, each $y\in\cA$ is continuous, and almost every point of $R$ has exactly one preimage and almost every point outside $\clos R$ has none. So the open set $\Omega\cap y^{-1}(\R^2\setminus\clos R)$ has an image of measure zero, and it is empty because $\det Dy>0$ almost everywhere. Hence $y$ maps $\Omega$ into $\clos R$. In particular $y_2(x)=0$ where $y_1(x)=0$. If $I(y+\tau\varphi)<\infty$ in (ii), then $y+\tau\varphi\in\cA$ has values in $\clos R$. But $(y+\tau\varphi)(x)=(0,\tau\varphi_2(x))\notin\clos R$. This proves (ii).
+
+For (i) let $K_0=\{x\in\clos\Omega:|x_2|\le\frac12,\ |y_1(x)|\le\frac14\}$. This is a compact subset of $\Omega$, since $y_1=\pm1$ for $x_1=\pm1$. Let $|\xi|<\frac14$. On every horizontal line $y_1$ takes the value $\xi$, so $\Gamma_\xi=K_0\cap\{y_1=\xi\}$ has $\HH^1(\Gamma_\xi)\ge1$. Put $a=|\nabla y_1|$ and $d=\det Dy$. As in Lemma~\ref{lem:coarea}, $\int_{\Gamma_\xi}d/a\dd\HH^1\le2\xi^2$ for almost every $\xi$. Put $\alpha(\xi)=\int_{\Gamma_\xi}a^{p-1}\dd\HH^1$ and $\beta(\xi)=\int_{\Gamma_\xi}d^{-s-1}\dd\HH^1$. Then $\int\alpha\dd\xi\le\int|Dy|^p\dd x<\infty$. Let $\lambda_1\bigl(1+(s+1)+\frac{s+1}{p-1}\bigr)=1$, $\lambda_2=(s+1)\lambda_1$, $\lambda_3=\frac{s+1}{p-1}\lambda_1$. H\"older's inequality for
+\[
+1=\bigl(d^{-s-1}\bigr)^{\lambda_1}\Bigl(\frac da\Bigr)^{\lambda_2}\bigl(a^{p-1}\bigr)^{\lambda_3}
+\]
+gives $1\le\beta^{\lambda_1}(2\xi^2)^{\lambda_2}\alpha^{\lambda_3}$, that is $\beta\ge(2\xi^2)^{-(s+1)}\alpha^{-\nu}$ with $\nu=\frac{s+1}{p-1}$. Again by H\"older's inequality
+\[
+\int_{-1/4}^{1/4}(2\xi^2)^{-\frac{s+1}{1+\nu}}\dd\xi\le\Bigl(\int\beta\dd\xi\Bigr)^{\frac1{1+\nu}}\Bigl(\int\alpha\dd\xi\Bigr)^{\frac\nu{1+\nu}}.
+\]
+The left side is infinite if $2(s+1)\ge1+\nu=\frac{p+s}{p-1}$, that is $p(2s+1)\ge3s+2$, and this holds for all $p\ge2$. So $\int\beta\dd\xi=\infty$. By the coarea formula $\int_{K_0}d^{-s-1}|Dy|\dd x\ge\int\beta\dd\xi=\infty$. Finally $|DW(A)|\ge s(\det A)^{-s-1}|\cof A|-p|A|^{p-1}$ and $|\cof A|=|A|$ for $2\times2$ matrices, and $|Dy|^{p-1}$ is integrable.
+\end{proof}
+
+\section{A map of finite energy that unties a knot}\label{sec:pinch}
+
+Let $U\subset\R^3$ be the unit circle in $\{z_3=0\}$ and $N_0=\{\dist(z,U)\le\frac14\}$. For $|t|\le\frac1{16}$ and $\frac45\le r\le\frac{17}{20}$ let
+\[
+D(t,r)=\{z_3=t,\ |(z_1,z_2)|\le r\},\qquad c(t,r)=\{z_3=t,\ |(z_1,z_2)|=r\}.
+\]
+The circles $c(t,r)$ lie in $N_0$ and have distance between $\frac3{20}$ and $\frac{21}{100}$ from $U$.
+
+\begin{proposition}\label{prop:pinch}
+Let $p>3$ and $0<s<\frac p{p-2}$. There are an open ball $B\supset N_0$, a compact set $Z\subset B$ of measure zero, a smooth simple closed curve $C\subset B\setminus N_0$ and a continuous map $Y_0\colon\R^3\to\R^3$ with these properties.
+\begin{enumerate}
+\item $Y_0=\mathrm{id}$ outside $B$, $Y_0(Z)=C$, and $Y_0$ is an orientation-preserving diffeomorphism from $\R^3\setminus Z$ onto $\R^3\setminus C$.
+\item $K=Y_0^{-1}(U)$ is a trefoil knot and $N=Y_0^{-1}(N_0)$ is a closed tube around $K$. None of the loops $Y_0^{-1}(c(t,r))$ is contractible in $\R^3\setminus K$.
+\item $Y_0\in W^{1,p}_{\mathrm{loc}}$ and $\int_B\bigl(|DY_0|^p+|\cof DY_0|^p+(\det DY_0)^{-s}\bigr)\dd x<\infty$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the complement of the trefoil.} Let $S=\{|u|^2+|v|^2=1\}\subset\mathbb C^2$ and $f(u,v)=u^2+v^3$. The trefoil knot is $K_1=S\cap\{f=0\}$ \cite{Milnor}. The flow
+\[
+(u,v)\mapsto(e^{i\vartheta/2}u,\,e^{i\vartheta/3}v),\qquad\vartheta\in\R,
+\]
+preserves $S$ and multiplies $f$ by $e^{i\vartheta}$. So $S\setminus K_1$ fibres over the circle by $\arg f$. The fibre is $P=S\cap\{f\in(0,\infty)\}$, and the return map is $(u,v)\mapsto(-u,e^{2\pi i/3}v)$. The scaling $(u,v)\mapsto(\ell^3u,\ell^2v)$, $\ell>0$, identifies $P$ with the affine curve $\{u^2+v^3=1\}$ and commutes with the return map. The smooth compactification of this curve is a double cover of the $v$-sphere, branched at the three cube roots of $1$ and at $\infty$, with one point above $\infty$. By the formula of Riemann and Hurwitz it has genus one. So the affine curve is a torus without one point. The return map extends to an automorphism of the torus that fixes the added point $0$, and it multiplies the holomorphic differential $\mathrm dv/u$ by $-e^{2\pi i/3}=e^{-i\pi/3}$. So in the flat coordinate $\zeta=\int\mathrm dv/u$ the torus is $T=\R^2/\Lambda$ with $0$ the image of the origin, and the return map is the rotation $R$ through the angle $-\pi/3$. The lattice $\Lambda$ is invariant under $R$. So a shortest vector of $\Lambda\setminus\{0\}$ and its image under $R$ generate $\Lambda$, the lattice is hexagonal, and $T$ is obtained from a regular hexagon $H$ with centre $0$ by gluing opposite sides. We orient $S$ and $T$ such that these identifications preserve orientation.
+
+The sphere $S$ is transversal to $\{f=0\}$, because the curves $\ell\mapsto(\ell^3u,\ell^2v)$ in $\{f=0\}$ cross it. So $f|_S$ has rank two along $K_1$, and for small $\eps>0$ the set $N=S\cap\{|f|\le\eps\}$ can be identified with $K_1\times\{w\in\mathbb C:|w|\le\eps\}$ such that $f$ is the second coordinate. Hence $N$ is a closed tube around $K_1$, and the meridian $\{x\}\times\{|w|=\eps\}$ meets each fibre once. The set $N$ is invariant under the flow. The set $P\setminus\intr N$ is $T$ without an open neighbourhood of $0$. In this neighbourhood, except at $0$, we have $0<f<\eps$. We claim that after a change of the coordinate $\zeta$ near $0$ that commutes with $R$ this neighbourhood is a round disc. Near the added point the affine curve has the holomorphic coordinate $z$ with
+\[
+v=z^{-2},\qquad u=iz^{-3}(1-z^6)^{1/2},\qquad \frac{\mathrm dv}u=\frac{2i}{(1-z^6)^{1/2}}\,\mathrm dz ,
+\]
+and the return map is $z\mapsto e^{-i\pi/3}z$. The scaling that moves the point $z$ into $S$ has $\ell=|z|a(z)$, where $a(z)^6|1-z^6|+a(z)^4=1$. By the implicit function theorem $a$ is a positive smooth function of $z^6$ near $0$. On $P$ we have $f=\ell^6=|\zeta_1|^6$ with $\zeta_1=za(z)$. As $\zeta=2iz(1+O(z^6))$, we get $\zeta_1=c_1\zeta+O(|\zeta|^7)$ with a constant $c_1\ne0$, and the remainder is smooth, vanishes to order seven at $0$ and commutes with $R$. So $\zeta_1/c_1$ is close to $\zeta$ in $C^1$ near $0$, with derivative $1+O(|\zeta|^6)$, and on a small disc in the interior of $H$ we can interpolate, with a cut-off function that depends on $|\zeta|$, between the coordinate $\zeta$ outside and $\zeta_1/c_1$ near $0$. The result is a coordinate that commutes with $R$, and the sets $\{0<f<\eps\}\cup\{0\}$ are round discs in it for all small $\eps$. We take $\eps$ so small that the radius of this disc is $\eta m_H$ with $\eta<\frac12$, where $m_H$ is defined in Step~2. We use it from now on.
+
+Let $X=S\setminus\intr N$ and let $F=X\cap P$. Then $X$ is the mapping torus $F\times[0,1]/(x,1)\sim(Rx,0)$.
+
+The group $\pi_1(F)$ is free with generators $a_1$, $a_2$, and $\partial F$ represents the commutator of $a_1$ and $a_2$, which is not trivial. As $X$ is a fibre bundle over the circle, $\pi_1(F)\to\pi_1(X)$ is injective. So
+\begin{equation}\label{eq:commutator}
+\text{the loop $\partial F$ is not contractible in $X$, and hence not in $S\setminus K_1$.}
+\end{equation}
+
+\emph{Step 2: inside out.} Let $r_H(\theta)$ be the distance from $0$ to $\partial H$ in the direction $\theta$, and let $m_H=\min r_H$. Let $r_1(\rho,\theta)=\int\eta_1(\tau)r_H(\theta-\kappa\rho\tau)\dd\tau$ with a smooth function $\eta_1\ge0$ of compact support and integral $1$, and $\kappa>0$. So $r_1(0,\cdot)=r_H$. Let $\chi$ be smooth and nonincreasing, $\chi=1$ near $0$ and $\chi(\rho)=0$ for $\rho\ge\frac12$. Put
+\[
+r(\rho,\theta)=m_H+\chi(\rho)\bigl(r_1(\rho,\theta)-m_H\bigr),\qquad g(\rho,\theta)=(1-\rho)\,r(\rho,\theta)\,e^{i\theta},\qquad 0\le\rho<1 .
+\]
+The function $r$ is Lipschitz, it is smooth for $\rho>0$, $r(0,\cdot)=r_H$, and $r$ is invariant under $\theta\mapsto\theta+\pi/3$. Since $\chi'\le0$, $r_1\ge m_H$ and $|\partial_\rho r_1|\le C\kappa$, we have
+\[
+\partial_\rho\bigl((1-\rho)r\bigr)\le-m_H+C\kappa\le-\tfrac12m_H
+\]
+if $\kappa$ is small. So $g$ is a parametrization of $H\setminus\{0\}$ by $(\rho,\theta)$ with $\rho=0$ on $\partial H$. It is smooth with a smooth inverse for $\rho>0$, bi-Lipschitz in each of the six sectors for $\rho\le\frac12$, and $g(\rho,\theta)=(1-\rho)m_He^{i\theta}$ for $\rho\ge\frac12$. We choose the disc that was removed from $T$ as $\{|x|<\eta m_H\}$ with $0<\eta<\frac12$. So $F$ corresponds to $0\le\rho\le1-\eta$.
+
+Let $0<b<1$. Let $k\colon[0,1]\to[0,1]$ be continuous, smooth with $k'>0$ on $(0,1]$, with $k(\rho)=\rho^b$ for $\rho\le\rho_1$ and $k(\rho)=\rho$ for $\rho\ge\frac12$, where $\rho_1<\frac12$ is so small that $\rho_1^b<\frac12$. Define
+\[
+\Phi\bigl(g(\rho,\theta)\bigr)=k(\rho)\,e^{-i\theta},\qquad 0\le\rho\le1-\eta .
+\]
+This maps all of $\partial H$ to the centre, so it is well defined and continuous on $F$. Its image is the closed disc $\Delta$ of radius $1-\eta$. It is a diffeomorphism from $F\setminus\partial H$ onto $\Delta\setminus\{0\}$, and it preserves orientation, because it reverses the radial and the angular direction. Moreover $\Phi\circ R=R^{-1}\circ\Phi$. Hence $\Phi\times\mathrm{id}$ defines a continuous map $\Phi_1$ from $X$ onto $X'=\Delta\times[0,1]/(x,1)\sim(R^{-1}x,0)$. The space $X'$ is a solid torus. Let $Z\subset X$ be the image of $\partial H\times[0,1]$. The image of $\partial H$ in $T$ is a graph with two vertices and three edges, so locally $Z$ is a smooth surface, or three smooth sheets meet along a curve of vertices. $\Phi_1$ maps $Z$ to the core $C$ of $X'$, it is a diffeomorphism from $X\setminus Z$ onto $X'\setminus C$, and it maps $\partial F$ to the boundary of a disc $\Delta$.
+
+\emph{Step 3: gluing.} Let $A\subset X\setminus Z$ be an open collar of $\partial X$. Glue the manifold $N\cup A\subset S$ to $X'$ by identifying $x\in A$ with $\Phi_1(x)$. The result is a smooth closed oriented manifold $S'=X'\cup N$, and the charts of $N\cup A$ and of the interior of $X'$ define its smooth structure. The map $Y$ that is $\Phi_1$ on $X$ and the identity on $N$ is continuous from $S$ onto $S'$, and it is an orientation-preserving diffeomorphism from $S\setminus Z$ onto $S'\setminus C$. The meridian of $N$ is a curve on $\partial X'$ that meets the boundary of each disc $\Delta$ once. So $S'$ is the union of two solid tori such that a meridian of one meets a meridian of the other in one point. Hence $S'$ is diffeomorphic to the $3$-sphere, and $N\subset S'$ is an unknotted solid torus \cite{Rolfsen}.
+
+So there is an orientation-preserving diffeomorphism $\Theta'\colon S'\to\R^3\cup\{\infty\}$ that maps $N$ to $N_0$, and we may assume $\infty\notin\Theta'(C)$: otherwise compose $\Theta'$ with a diffeomorphism that fixes $N_0$ and moves the curve away from $\infty$. Let $B$ be an open ball that contains $N_0$ and $\Theta'(C)$, and let $\beta'$ be its complement in $\R^3\cup\{\infty\}$. Then $(\Theta'\circ Y)^{-1}(\beta')$ is a smooth closed ball in $S\setminus(Z\cup N)$. The restriction of $\Theta'\circ Y$ to it extends to an orientation-preserving diffeomorphism $\Theta\colon S\to\R^3\cup\{\infty\}$, by the theorem on extension of embeddings of balls \cite{Palais}. Put $Y_0=\Theta'\circ Y\circ\Theta^{-1}$, and from now on write $Z$, $C$, $N$ for the images of these sets in $\R^3$. This gives (i). The circle $U$ is a core of the solid torus $N_0$, so $K=Y_0^{-1}(U)$ is a core of $N$. Hence $K$ is a trefoil knot, and $N\setminus K$ retracts to $\partial N$. So \eqref{eq:commutator} holds for $K$ in the place of $K_1$: the loop $\partial F$ is not contractible in the complement of $K$ in the $3$-sphere.
+
+It remains to consider the loops $c(t,r)$. Such a circle runs once around $N_0$, and it has linking number $0$ with $U$, since $D(t,r)$ does not meet $U$. The boundary of a disc $\Delta$ is a curve on $\partial N_0$ with the same two properties: it bounds a disc whose interior lies outside $N_0$, and it meets a meridian of $N_0$ once. In $\pi_1(N_0\setminus U)\cong\Z^2$ a class is determined by these two numbers. So, with suitable orientations, $c(t,r)$ is homotopic to $\partial\Delta$ in $N_0\setminus U$. The map $Y_0$ is a diffeomorphism from $N\setminus K$ onto $N_0\setminus U$. So $Y_0^{-1}(c(t,r))$ is homotopic to $\partial F$ in $N\setminus K$. So it is not contractible in the complement of $K$ in the $3$-sphere, and hence not in $\R^3\setminus K$. This proves (ii).
+
+\emph{Step 4: energy.} Outside a neighbourhood of $Z$ all quantities are bounded in $B$. Near $Z$ we work over short intervals of the base circle, where the bundle is trivial, and cut the hexagon into its six closed sectors. This gives finitely many closed boxes with the coordinates $(\rho,\theta,\tau)$ that cover a neighbourhood of $Z$. The coordinates are bi-Lipschitz on each box up to its faces, and $\rho$ is comparable to the distance from $Z$. In these coordinates $Y_0$ is $(\rho,\theta,\tau)\mapsto(\rho^be^{-i\theta},\tau)$, followed by a diffeomorphism of a neighbourhood of $C$. The stretches are of order $\rho^{b-1}$, $\rho^b$ and $1$. So $|DY_0|$ and $|\cof DY_0|$ are at most $C_1\rho^{b-1}$, and $\det DY_0\ge c\rho^{2b-1}$. The integrals in (iii) are finite if $p(1-b)<1$ and $s(2b-1)<1$. Such a $b<1$ exists, because $s(1-\frac2p)<1$. In these coordinates each sector is a box, $Y_0$ is in $W^{1,p}$ in its interior and continuous up to the faces. So the traces on the common faces agree, and $Y_0\in W^{1,p}_{\mathrm{loc}}$.
+\end{proof}
+
+\section{The bodies}\label{sec:bodies}
+
+In this section and the next one $p>3$, $1<q\le p$ and $0<s<\frac p{p-2}$ are fixed, $W$ satisfies (W1) and (W2) with these exponents, and $Y_0$ is the map of Proposition~\ref{prop:pinch}. Let $\phi(z)\in(-\pi,\pi]$ be the argument of $z_1+iz_2$, with $\phi=0$ on the $z_3$-axis. Start at the point $(-\frac54,0,0)$ of $\partial N_0$ and move away from the origin along the $z_1$-axis up to $\partial B$. After a small change of the interior of this segment, inside $\{z_1<0\}$, it does not meet $C$. Let $\varkappa$ be the resulting arc. For $0<e<1$ let $\Omega'_e$ be the open set that arises from $B$ by removing the part $\{|\phi|\ge e\}$ of $N_0$ and a thin tube around $\varkappa$, that is, a thin product of a disc with $\varkappa$ that is cut off where it meets $\partial N_0$ and $\partial B$, with the edges rounded. The tube and its rounded edges stay away from $C$ and from the gap $N_0\cap\{|\phi|\le e\}$. This is possible, because $\varkappa$ lies in $\{z_1<0\}$, where $|\phi|>\frac\pi2>e$. The edges at the gap, $\{\phi=\pm e,\ \dist(z,U)=\frac14\}$, are rounded in small neighbourhoods that do not meet $C$ and lie in $\{\dist(z,U)>\frac{23}{100}\}$ and in $\{|\phi|>\frac e2\}$. So the rounding does not change anything near $U$ or near the circles $c(t,r)$, whose distance from $U$ is less than $\frac{21}{100}$. (The discs $D(t,r)$ do meet the rounded edges. This does no harm.) Put
+\[
+\Omega_e=Y_0^{-1}(\Omega'_e),\qquad \bar y_e=Y_0|_{\partial\Omega_e},\qquad g_e(t,r)=c(t,r)\cap\{|\phi|\le e\}.
+\]
+So $c(t,r)\cap\clos{\Omega'_e}=g_e(t,r)$ is an arc of length at most $2e$, with interior in $\Omega'_e$ and end points on $\partial\Omega'_e$.
+
+\begin{lemma}\label{lem:bodies}
+$\Omega_e$ and $\Omega'_e$ are bounded smooth domains diffeomorphic to a ball. $\bar y_e$ is the restriction of an orientation-preserving diffeomorphism $h_e\colon\clos{\Omega_e}\to\clos{\Omega'_e}$. The restriction of $Y_0$ to $\Omega_e$ has energy at most $E_0:=\int_BW(DY_0)\dd x<\infty$, for every $e$.
+\end{lemma}
+\begin{proof}
+In $\R^3\cup\{\infty\}$ the complement of $\Omega'_e$ consists of the closed ball outside $B$, the tube around $\varkappa$ and the long piece of $N_0$. These are closed balls that are glued one after the other along discs. So the complement of $\Omega'_e$ is a smooth closed ball, and it does not meet $C$. So its preimage under $Y_0$, the complement of $\Omega_e$, is a smooth closed ball too. The closure of the complement of a smooth closed ball in the $3$-sphere is again a smooth closed ball, by the uniqueness of embedded balls \cite{Palais}. By the same theorem the restriction of $Y_0$ to the closed ball $(\R^3\cup\{\infty\})\setminus\Omega_e$ extends to an orientation-preserving diffeomorphism of the $3$-sphere. It maps $\clos{\Omega_e}$ onto $\clos{\Omega'_e}$, and we take its restriction as $h_e$. The last statement follows from (W2) and Proposition~\ref{prop:pinch}.
+\end{proof}
+
+Let $\cA_e$ be the class \eqref{eq:adm} for $\Omega_e$ and $\bar y_e$. Each $y\in\cA_e$ lies in $W^{1,p}$ by (W2). We always extend it by
+\begin{equation}\label{eq:ext}
+Y=y\ \text{in }\Omega_e,\qquad Y=Y_0\ \text{in }\R^3\setminus\Omega_e .
+\end{equation}
+
+\begin{lemma}\label{lem:ext}
+Let $y\in\cA_e$ and $I(y)\le E$.
+\begin{enumerate}
+\item $Y$ satisfies \eqref{eq:classY}, $Y(\Omega_e)\subset\clos{\Omega'_e}$, and $|Y(x)-Y(x')|\le L|x-x'|^{1-3/p}$ for $x,x'\in\clos B$, where $L$ depends on $E$ but not on $e$ or $y$.
+\item If $z\notin\clos{\Omega'_e}$, then $Y^{-1}(z)=\{Y_0^{-1}(z)\}$. If $z\in\partial\Omega'_e$, then $Y^{-1}(z)\subset\Omega_e\cup\{Y_0^{-1}(z)\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The traces of $y$ and $Y_0$ on $\partial\Omega_e$ agree, so $Y$ satisfies \eqref{eq:classY}. As $\int_B|DY|^p\le C(E+E_0+1)$, Morrey's inequality in $B$ gives the H\"older estimate. By Lemma~\ref{lem:monotone}(i) almost every point outside $\clos{\Omega'_e}$ has exactly one preimage, and $Y_0$ provides one outside $\Omega_e$. So the open set $\Omega_e\cap Y^{-1}(\R^3\setminus\clos{\Omega'_e})$ has an image of measure zero. Since $\det DY>0$ a.e., it is empty. This proves $Y(\Omega_e)\subset\clos{\Omega'_e}$, and (ii) follows because $Y_0$ is one-to-one outside $\Omega_e$.
+\end{proof}
+
+\section{Lifting a disc}\label{sec:lift}
+
+\subsection{Short preimages have small diameter}
+\begin{lemma}\label{lem:short}
+Let $y\in\cA_e$ and $\delta>0$. There are a compact set $K_0\subset\Omega_e$ and $c\in(0,\delta)$, depending on $y$, $e$ and $\delta$, with the following property. If $S\subset B$ is nonempty, compact and connected, $\diam S\le2c$ and $\HH^1(K_0\cap Y^{-1}(S))<c$, then $\diam Y^{-1}(S)<\delta$.
+\end{lemma}
+\begin{proof}
+Let $L_1$ be a Lipschitz constant of $Y_0^{-1}$ on the compact set $\clos B\setminus\Omega'_e$, where $Y_0^{-1}$ is the restriction of a diffeomorphism. Let $\omega$ be a modulus of continuity of $Y$, and put $K_0=\{x\in\Omega_e:\dist(x,\partial\Omega_e)\ge\eta\}$. Let $G=Y^{-1}(S)$, which is compact and connected. If $x\in G\setminus K_0$, there is $\hat x\in\clos B\setminus\Omega_e$ with $|x-\hat x|\le\eta$, and $Y(\hat x)=Y_0(\hat x)$ has distance at most $\omega(\eta)$ from $S$. Hence two points of $G\setminus K_0$ have distance at most $L_1(2c+2\omega(\eta))+2\eta$. This is less than $\delta/4$ if $\eta$ and $c$ are small. If $G\subset K_0$, then $\diam G\le\HH^1(G)<c<\delta$. Otherwise consider the function $x\mapsto\dist(x,G\setminus K_0)$ on $G$. It has Lipschitz constant $1$, and its image is an interval $[0,M]$, because $G$ is compact and connected. All positive values are attained on $G\cap K_0$. So $M\le\HH^1(G\cap K_0)<c$, and $\diam G\le\delta/4+2c<\delta$ if $c<\delta/4$.
+\end{proof}
+
+\subsection{Small discs in a disc}
+\begin{lemma}\label{lem:discs}
+Let $D\subset\R^2$ be a closed round disc of radius $r$, and let $B_1,\dots,B_m$ be open round discs of radius less than $r/10$ that cover $D$, such that no set $B_i\cap D$ is contained in another one and none is empty. Let $C_i=D\cap\partial B_i$. Then
+\begin{enumerate}
+\item each $C_i$ is a circle or a nondegenerate arc with its end points on $\partial D$,
+\item if $C_j$ meets $\clos{B_k}$, then $C_j$ meets $C_k$,
+\item if $\partial D$ meets $\clos{B_k}$, then $\partial D\cap\clos{B_k}$ is an arc or a point, and its end points lie in $C_k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Two different circles have at most two common points, which gives (i) and (iii); $B_k$ is too small to contain $\partial D$ or $D$. For (ii) suppose that $C_j$ meets $\clos{B_k}$ but not $C_k$. As $C_j$ is connected, $C_j\subset B_k$. Also $C_k$ is connected and does not meet $C_j$. So either $C_k\cap\clos{B_j}=\emptyset$ or $C_k\subset B_j$. In the first case the convex set $B_j\cap D$ does not meet $C_k$, and it has points close to $C_j\subset B_k$. So $B_j\cap D\subset B_k$, which was excluded. In the second case $D\setminus\clos{B_j}$ is connected: from each of its points one can move away from the centre of $B_j$ on a straight line up to $\partial D\setminus\clos{B_j}$, which is connected. This set does not meet $C_k$, and has points close to $C_j\subset B_k$. So $D\setminus\clos{B_j}\subset B_k$, and $D$ is covered by $\clos{B_j}$ and $B_k$. This is impossible, because their areas are too small.
+\end{proof}
+
+\subsection{The pinch point}
+\begin{proposition}\label{prop:pinchpoint}
+Let $p>3$, $1<q\le p$, $0<s<\frac p{p-2}$, let $W$ satisfy \textup{(W1)} and \textup{(W2)}, and let $E>0$. There is $e_0=e_0(E)>0$ with the following property. Let $0<e<e_0$, $y\in\cA_e$ and $I(y)\le E$. There is a set $T\subset(-\frac1{16},\frac1{16})$ of positive measure, a compact set $K_0\subset\Omega_e$ and $c>0$, and for each $t\in T$ there are $r=r(t)\in(\frac45,\frac{17}{20})$ and $z_*=z_*(t)\in\R^2$ with $|z_*|\le r$, such that
+\begin{equation}\label{eq:long}
+\HH^1\bigl(K_0\cap Y^{-1}(\{z\in D(t,r):|(z_1,z_2)-z'|=\rho\})\bigr)\ge c
+\end{equation}
+for all $z'\in\R^2$ and $0<\rho<c$ with $|z'-z_*|<\rho$. Moreover, $y$ is not a homeomorphism of $\clos{\Omega_e}$ onto its image.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: constants.} Every $D(t,r)$ lies in $B$, because $B$ is convex and contains $N_0$, and it has distance at least $\frac3{20}$ from $U$. So by Lemma~\ref{lem:ext}(i) there is $k>0$, depending only on $E$, with
+\begin{equation}\label{eq:k}
+\dist\bigl(Y^{-1}(D(t,r)),Y^{-1}(U)\bigr)\ge k .
+\end{equation}
+All curves $Y_0^{-1}(c(t,r))$ lie in a fixed compact subset of the interior of $N$ that does not meet $K$. Let $4r_b$ be the distance of this set from $\partial N\cup K$, and put $c_*=\min(r_b,k)/8$ and $\delta=\min(r_b,k)/100$. These constants depend only on $E$ and $Y_0$. There are three conditions on $e_0$, and they too depend only on $E$, $W$ and $Y_0$: the bound for $|\mathcal P|$ in Step~2, the distance $k/4$ in Step~3, and $Y_0^{-1}(g_e(t,r))\subset\beta$ in Step~4.
+
+\emph{Step 2: most arcs over the gap have short preimages.} Put $Q=(-\frac1{16},\frac1{16})\times(\frac45,\frac{17}{20})$ and $G(t,r)=\Omega_e\cap Y^{-1}(g_e(t,r))$. Let $\mathcal P$ be the set of all $(t,r)\in Q$ with $\HH^1(G(t,r))<c_*$. Use Lemma~\ref{lem:coarea} with $z'=0$ and $V=\{|\phi|\le e\}$, so that $\int_{G(t,r)}d/J\dd\HH^1\le2e$ for almost all $(t,r)$, where $d=\det DY$ and $J$ is $J_{z'}$ for $z'=0$. Put
+\[
+l_1=\frac{q-1}{q(1+s)},\quad l_2=sl_1,\quad l_3=\frac1q,\qquad l_1+l_2+l_3=1 .
+\]
+Then $1=(d^{-s}/J)^{l_1}(d/J)^{l_2}(J^{q-1})^{l_3}$. H\"older's inequality on $G(t,r)$ and then on $Q$ gives
+\begin{align*}
+c_*|Q\setminus\mathcal P|&\le\int_Q\HH^1(G(t,r))\dd r\dd t\\
+&\le(2e)^{l_2}|Q|^{l_2}\Bigl(\int_Q\int_{G(t,r)}\frac{d^{-s}}J\dd\HH^1\dd r\dd t\Bigr)^{l_1}\Bigl(\int_Q\int_{G(t,r)}J^{q-1}\dd\HH^1\dd r\dd t\Bigr)^{l_3}\\
+&\le C\,e^{l_2}\Bigl(\int_{\Omega_e}d^{-s}\dd x\Bigr)^{l_1}\Bigl(\int_{\Omega_e}|\cof Dy|^q\dd x\Bigr)^{l_3}\le C(E)\,e^{l_2}.
+\end{align*}
+So $|\mathcal P|\ge\frac12|Q|$ if $e<e_0(E)$. Let $(t,r)\in\mathcal P$. By the definition of $\Omega_e$ and Lemma~\ref{lem:ext}(ii) the set $Y^{-1}(g_e(t,r))$ consists of $G(t,r)$ and the two points $Y_0^{-1}(q_\pm)$, where $q_\pm$ are the end points of $g_e(t,r)$. By Lemma~\ref{lem:monotone}(ii) it is connected, so
+\begin{equation}\label{eq:arc}
+\diam Y^{-1}(g_e(t,r))<c_* .
+\end{equation}
+
+\emph{Step 3: distance from the knot.} The part $Y_0^{-1}(U\cap\{|\phi|\ge e\})$ of $K$ lies outside $\Omega_e$, so it is contained in $Y^{-1}(U)$. The diameter of the rest of $K$ tends to $0$ as $e\to0$, and its end points lie in the first part. So for small $e$ every point of $K$ has distance less than $k/4$ from $Y^{-1}(U)$. By \eqref{eq:k}
+\begin{equation}\label{eq:away}
+\dist\bigl(Y^{-1}(D(t,r)),K\bigr)\ge\tfrac34k .
+\end{equation}
+
+\emph{Step 4: the loop cannot be filled.} Let $(t,r)\in\mathcal P$ and $D=D(t,r)$. We claim that there is no continuous map $\sigma\colon D\to\R^3\setminus K$ with
+\begin{equation}\label{eq:sigma}
+\sigma=Y_0^{-1}\ \text{on }c(t,r)\setminus g_e(t,r),\qquad \sigma(g_e(t,r))\subset\beta:=\clos B\bigl(Y_0^{-1}(q_+),2c_*\bigr).
+\end{equation}
+Suppose there is one. By continuity $\sigma(q_\pm)=Y_0^{-1}(q_\pm)$. Since $2c_*\le r_b$, the ball $\beta$ lies in the interior of $N$ and does not meet $K$. For small $e$ it contains $Y_0^{-1}(g_e(t,r))$. Inside the convex set $\beta$ the path $\sigma|_{g_e(t,r)}$ can be deformed to $Y_0^{-1}|_{g_e(t,r)}$ with fixed end points. Hence $\sigma|_{c(t,r)}$ is homotopic in $\R^3\setminus K$ to the loop $Y_0^{-1}(c(t,r))$. As $\sigma|_{c(t,r)}$ is contractible in $\R^3\setminus K$, so is this loop, a contradiction to Proposition~\ref{prop:pinch}(ii).
+
+\emph{Step 5: $y$ is not a homeomorphism.} Suppose it is. It maps $\partial\Omega_e$ onto $\partial\Omega'_e$, so no point of $\Omega_e$ is mapped to $\partial\Omega'_e$. By Lemma~\ref{lem:ext}(ii) $Y$ is one-to-one. As it is also continuous, proper and onto, it is a homeomorphism of $\R^3$, and $\sigma=Y^{-1}|_D$ would satisfy \eqref{eq:sigma} by \eqref{eq:arc}, and avoid $K$ by \eqref{eq:away}.
+
+\emph{Step 6: a map $\sigma$ from short preimages.} Let $(t,r)\in\mathcal P$, $D=D(t,r)$, and suppose that every $z\in D$ lies in an open round disc $B_z\subset\{z_3=t\}$, of radius less than $\rho_0$, with $\diam Y^{-1}(D\cap\partial B_z)<\delta$. Here $\rho_0\le\frac1{20}$ is a constant such that all arcs of length at most $4\rho_0$ on the circles $c(t,r)$ have images under $Y_0^{-1}$ of diameter less than $\delta$. We construct $\sigma$ as in Step~4, which is impossible. By compactness finitely many of these discs cover $D$. Drop those with $B_i\cap D=\emptyset$, and then, one after the other, those with $B_i\cap D\subset B_j\cap D$ for a remaining $j\ne i$. Let $B_1,\dots,B_m$ be the rest, and let $C_i$ be as in Lemma~\ref{lem:discs}. Choose $a_i\in Y^{-1}(C_i)$. Let $\Gamma=\partial D\cup\bigcup_iC_i$. It is a finite graph whose vertices are the points of $C_i\cap C_j$ $(i\ne j)$, the points of $C_i\cap\partial D$, and $q_\pm$. Define $\sigma$ on $\Gamma$ as follows.
+\begin{itemize}
+\item For a vertex $v$ let $\sigma(v)$ be a point of $Y^{-1}(v)$. For $v\in\{q_\pm\}$ take $\sigma(v)=Y_0^{-1}(v)$.
+\item On $c(t,r)\setminus g_e(t,r)$ let $\sigma=Y_0^{-1}$. At vertices this agrees with the first rule, by Lemma~\ref{lem:ext}(ii).
+\item On the other edges let $\sigma$ be affine with respect to arc length, between the values at the end points. If $C_i$ is a circle without vertices, let $\sigma=a_i$ on $C_i$. If it has one vertex, let $\sigma$ be constant on $C_i$, equal to the value at this vertex.
+\end{itemize}
+The set $Y^{-1}(C_i)$ has diameter less than $\delta$. So $\sigma(C_i)\subset\clos B(a_i,\delta)$. By \eqref{eq:arc} we have $\sigma(g_e(t,r))\subset\clos B(Y_0^{-1}(q_+),c_*)$, since balls are convex.
+
+Let $F$ be a component of $D\setminus\Gamma$. It lies in some $B_k$, because it is connected, meets some $B_k$ and does not meet $C_k$. We show
+\begin{equation}\label{eq:face}
+\sigma(\partial F)\subset\clos B(a_k,5\delta).
+\end{equation}
+Let $x\in\partial F\subset\Gamma\cap\clos{B_k}$. If $x\in C_j$, then $C_j$ meets $C_k$ at some point $v$, by Lemma~\ref{lem:discs}(ii), or $j=k$. As $Y^{-1}(v)\subset Y^{-1}(C_j)\cap Y^{-1}(C_k)$, we get $|a_j-a_k|\le2\delta$ and $|\sigma(x)-a_k|\le3\delta$. For the remaining case let $x\in\partial F\cap(\partial D\setminus\bigcup_iC_i)$, and let $\zeta=\partial D\cap\clos{B_k}$ be the arc of Lemma~\ref{lem:discs}(iii). Its length is at most $4\rho_0$. So $\zeta\setminus g_e(t,r)$ consists of at most two pieces, and their images under $Y_0^{-1}$ have diameter less than $\delta$. Each nonempty piece has an end point $v$ of $\zeta$ in its closure, and $v\in C_k$. If $q_+$ or $q_-$ lies in $\zeta$ and is not in the closure of such a piece, then it is itself an end point of $\zeta$ and lies in $C_k$. So $|\sigma(x)-a_k|\le2\delta$ if $x\notin g_e(t,r)$, and also $|\sigma(q_\pm)-a_k|\le2\delta$ if $q_\pm\in\zeta$. If $x\in g_e(t,r)\setminus\{q_+,q_-\}$, let $v,v'$ be the end points of the edge that contains $x$. As $x$ lies in $\clos{B_k}$ and not on $C_k$, it lies in the open disc $B_k$. The open edge does not meet $C_k$, so it stays in $B_k$, and $v,v'\in\clos{B_k}$. Each of $v,v'$ belongs to some $C_j$ that meets $\clos{B_k}$, or it is one of $q_\pm$. So $|\sigma(v)-a_k|,|\sigma(v')-a_k|\le3\delta$, and the same holds for $\sigma(x)$. This proves \eqref{eq:face}.
+
+By Tietze's theorem $\sigma|_{\partial F}$ extends to a continuous map from $\clos F$ to $\R^3$. Compose it with the nearest-point projection onto $\clos B(a_k,5\delta)$. There are finitely many components $F$, so we get a continuous map $\sigma\colon D\to\R^3$. All its values have distance at most $5\delta$ from $Y^{-1}(D)$. By \eqref{eq:away} and $5\delta<\frac34k$ it avoids $K$. So \eqref{eq:sigma} holds, a contradiction to Step~4.
+
+\emph{Step 7: conclusion.} Apply Lemma~\ref{lem:short} with this $\delta$ and get $K_0$ and $c$. We may assume $c<\rho_0$. Let $(t,r)\in\mathcal P$. We identify the plane $\{z_3=t\}$ with $\R^2$. By Step~6 there is a point $z_*\in D(t,r)$ such that $\diam Y^{-1}(D\cap\partial B')\ge\delta$ for every open disc $B'$ of radius $\rho<c$ that contains $z_*$. The set $D\cap\partial B'$ is connected, of diameter at most $2c$, and not empty. (If it were empty, then $D\subset B'$.) So \eqref{eq:long} follows from Lemma~\ref{lem:short}. Finally let $T$ be the set of all $t$ for which $\{r:(t,r)\in\mathcal P\}$ is measurable with positive measure. By Fubini's theorem $T$ is Lebesgue measurable and has positive measure. The constant $\rho_0$ depends only on $\delta$ and $Y_0$, and $K_0$ and $c$ were chosen before $(t,r)$.
+\end{proof}
+
+\section{Proof of the theorems}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $E_0$ be as in Lemma~\ref{lem:bodies} and $E=E_0+1$. Fix $e<e_0(E)$ and put $\Omega=\Omega_e$, $h=h_e$. Then $Y_0|_\Omega\in\cA$ and (i) follows from Ball's theorem \cite{Ball1977}, in the version of M\"uller, Qi and Yan \cite{MQY}, \cite[Theorem~2.1]{Ball2002}. Its growth condition $W(A)\ge c(|A|^2+|\cof A|^{3/2})-C$ holds because $|\cof A|\le|A|^2$ and $p>3$. If $I(y)\le\min I+1$, then $I(y)\le E$, and Proposition~\ref{prop:pinchpoint} applies. Let $T$, $K_0$, $c$ be as there, and $d=\det Dy$. We show
+\begin{equation}\label{eq:div}
+\int_{K_0}d^{-s-1}|\cof Dy|\dd x=\infty .
+\end{equation}
+By (W3) and $W(Dy)\in L^1(\Omega)$ this gives $DW(Dy)\notin L^1(K_0)$, so (ii). It also gives $\essinf d=0$, because $|\cof Dy|$ is integrable. The last statement in (iii) is part of Proposition~\ref{prop:pinchpoint}.
+
+Suppose that \eqref{eq:div} is false. Let $\mathcal Z\subset\R^2$ be countable and dense. For $z'\in\mathcal Z$ put $\Gamma=K_0\cap\Psi_{z'}^{-1}(t,\rho)$ and
+\[
+\alpha_{z'}(t,\rho)=\int_\Gamma J_{z'}^{q-1}\dd\HH^1,\qquad \beta_{z'}(t,\rho)=\int_\Gamma d^{-s-1}\dd\HH^1 .
+\]
+For every Borel set $T'\subset\R$, Lemma~\ref{lem:coarea} gives
+\[
+\int_{T'}\int_0^\infty\alpha_{z'}\dd\rho\dd t\le\int_{K_0\cap\{Y_3\in T'\}}|\cof Dy|^q\dd x,\qquad
+\int_{T'}\int_0^\infty\beta_{z'}\dd\rho\dd t\le\int_{K_0\cap\{Y_3\in T'\}}d^{-s-1}|\cof Dy|\dd x .
+\]
+The right sides are finite measures in $T'$. They are absolutely continuous, because $|\{Y_3\in T'\}\cap B|=0$ if $|T'|=0$ (coarea formula for $Y_3$, whose gradient does not vanish a.e.). Let $a(t)$ and $b(t)$ be their densities. Since $\mathcal Z$ is countable, for almost every $t$ we have
+\begin{equation}\label{eq:slices}
+\int_0^\infty\alpha_{z'}(t,\rho)\dd\rho\le a(t)<\infty,\quad \int_0^\infty\beta_{z'}(t,\rho)\dd\rho\le b(t)<\infty,\quad \int_\Gamma\frac d{J_{z'}}\dd\HH^1\le2\pi\rho
+\end{equation}
+for all $z'\in\mathcal Z$ and almost all $\rho$, and $0<J_{z'}<\infty$, $0<d<\infty$ hold $\HH^1$-a.e.\ on $\Gamma$. Choose one such $t\in T$. Let $z_*=z_*(t)$ and choose $z'_j\in\mathcal Z$ with $z'_j\to z_*$. Fix $j$, and let $\Gamma,\alpha,\beta$ belong to $z'=z'_j$. For almost all $\rho$ with $|z'_j-z_*|<\rho<c$ the bounds above hold, and $\HH^1(\Gamma)\ge c$ by \eqref{eq:long}. Let $\nu=\frac{s+1}{q-1}$, $\lambda_1(1+(s+1)+\nu)=1$, $\lambda_2=(s+1)\lambda_1$, $\lambda_3=\nu\lambda_1$. H\"older's inequality for $1=(d^{-s-1})^{\lambda_1}(d/J_{z'})^{\lambda_2}(J_{z'}^{q-1})^{\lambda_3}$ gives $c\le\beta^{\lambda_1}(2\pi\rho)^{\lambda_2}\alpha^{\lambda_3}$, that is
+\[
+\rho^{-(s+1)}\le C\,\beta_{z'_j}(t,\rho)\,\alpha_{z'_j}(t,\rho)^{\nu}.
+\]
+Take the power $\frac1{1+\nu}$, integrate, and use H\"older's inequality and \eqref{eq:slices}:
+\[
+\int_{|z'_j-z_*|}^c\rho^{-\frac{s+1}{1+\nu}}\dd\rho\le C\,b(t)^{\frac1{1+\nu}}a(t)^{\frac\nu{1+\nu}} .
+\]
+The right side does not depend on $j$. The left side tends to infinity as $j\to\infty$ if $\frac{s+1}{1+\nu}\ge1$. This means $(s+1)(q-1)\ge q+s$, or $s(q-2)\ge1$, which is \eqref{eq:range}. This contradiction proves \eqref{eq:div}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lav}]
+Take $E=E_0+1$, $e<e_0(E)$, $\Omega=\Omega_e$ and $h=h_e$ as in the previous proof. As there, the minimum exists, and it is at most $E_0$. The map $h$ is Lipschitz and has finite energy, since $\det Dh$ is bounded away from zero. We show that every Lipschitz map $y\in\cA$ has $I(y)>E_0+1$. Suppose that $y$ is Lipschitz and $I(y)\le E$. Take $T$, $K_0$, $c$ from Proposition~\ref{prop:pinchpoint}, let $d=\det Dy$, let $\mathcal Z\subset\R^2$ be countable and dense, and for $z'\in\mathcal Z$ let $\Gamma=K_0\cap\Psi_{z'}^{-1}(t,\rho)$ and $J=J_{z'}$. There is a constant $C_y$ with $J_{z'}\le C_y$ almost everywhere in $\Omega_e$ for all $z'$. By Lemma~\ref{lem:coarea}(ii), applied to the null set where this fails, it also holds $\HH^1$-almost everywhere on $\Omega_e\cap\Psi_{z'}^{-1}(t,\rho)$, and so on $\Gamma$, for almost all $(t,\rho)$. Put $\beta'_{z'}(t,\rho)=\int_\Gamma d^{-s}/J\dd\HH^1$. By Lemma~\ref{lem:coarea}(ii), for every Borel set $T'\subset\R$ the integral of $\beta'_{z'}$ over $T'\times(0,\infty)$ is at most $\int_{K_0\cap\{Y_3\in T'\}}d^{-s}\dd x$, and $d^{-s}$ is integrable. As in the previous proof we find one $t\in T$ and $b'(t)<\infty$ with $\int_0^\infty\beta'_{z'}(t,\rho)\dd\rho\le b'(t)$, with $\int_\Gamma d/J\dd\HH^1\le2\pi\rho$, and with $J\le C_y$ $\HH^1$-almost everywhere on $\Gamma$, for all $z'\in\mathcal Z$ and almost all $\rho$. Let $z_*=z_*(t)$ and $z'_j\in\mathcal Z$ with $z'_j\to z_*$. For almost all $\rho$ with $|z'_j-z_*|<\rho<c$ H\"older's inequality gives, with $J=J_{z'_j}$,
+\[
+c\le\int_\Gamma\Bigl(\frac{d^{-s}}{J}\Bigr)^{\frac1{1+s}}\Bigl(\frac dJ\Bigr)^{\frac s{1+s}}J\dd\HH^1\le C_y\,\beta'_{z'_j}(t,\rho)^{\frac1{1+s}}(2\pi\rho)^{\frac s{1+s}} .
+\]
+So $\beta'_{z'_j}(t,\rho)\ge C\rho^{-s}$ with $C>0$ independent of $j$, and $\int_{|z'_j-z_*|}^c\rho^{-s}\dd\rho\le C^{-1}b'(t)$. For $s\ge1$ this is false for large $j$.
+\end{proof}
+
+\begin{remark}
+Let the hypotheses of Theorem~\ref{thm:main} hold. Without a gap, that is, for the body $B\setminus N$ and the data $Y_0|_{\partial(B\setminus N)}$, the same proof shows that $DW(Dy)\notin L^1_{\mathrm{loc}}$ for \emph{all} $y$ of finite energy with these boundary values. For a given $y$ take $E=I(y)+1$ in the proof of Proposition~\ref{prop:pinchpoint}. The whole circle $c(t,r)$ then lies in the part where $Y^{-1}=Y_0^{-1}$, so in Step~6 we have $\sigma=Y_0^{-1}$ on all of $c(t,r)$, and Steps~2 and~3 are not needed. This body is not a ball, and its boundary data do not extend to a homeomorphism of $\clos{B\setminus N}$ onto $\clos{B\setminus N_0}$. For together with $Y_0$ on the rest of $\R^3$ this would give a homeomorphism of $\R^3$ that maps the knot $K$ to the circle $U$.
+\end{remark}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}\small
+\bibitem{AKM} S. Almi, S. Kr\"omer, A. Molchanova, A new example for the Lavrentiev phenomenon in nonlinear elasticity, \emph{Z. Angew. Math. Phys.} 75 (2024), no.~1, Paper No.~2, 21~pp.; arXiv:2309.08288.
+\bibitem{Antman1976} S. S. Antman, Ordinary differential equations of nonlinear elasticity. II. Existence and regularity theory for conservative boundary value problems, \emph{Arch. Rational Mech. Anal.} 61 (1976), 353--393.
+\bibitem{Ball1977} J. M. Ball, Convexity conditions and existence theorems in nonlinear elasticity, \emph{Arch. Rational Mech. Anal.} 63 (1977), 337--403.
+\bibitem{Ball1984} J. M. Ball, Minimizers and the Euler--Lagrange equations, in: \emph{Trends and Applications of Pure Mathematics to Mechanics (Palaiseau, 1983)}, Springer, Berlin, 1984, 1--4.
+\bibitem{Ball2002} J. M. Ball, Some open problems in elasticity, in: \emph{Geometry, Mechanics, and Dynamics}, Springer, New York, 2002, 3--59.
+\bibitem{BallMizel1985} J. M. Ball, V. J. Mizel, One-dimensional variational problems whose minimizers do not satisfy the Euler--Lagrange equation, \emph{Arch. Rational Mech. Anal.} 90 (1985), 325--388.
+\bibitem{BHMR} M. Barchiesi, D. Henao, C. Mora-Corral, R. Rodiac, A Lavrentiev phenomenon in the neo-Hookean model, arXiv:2603.22873 (2026).
+\bibitem{BOP} P. Bauman, N. C. Owen, D. Phillips, Maximal smoothness of solutions to certain Euler--Lagrange equations from nonlinear elasticity, \emph{Proc. Roy. Soc. Edinburgh Sect. A} 119 (1991), 241--263.
+\bibitem{FonsecaGangbo} I. Fonseca, W. Gangbo, \emph{Degree Theory in Analysis and Applications}, Oxford University Press, 1995.
+\bibitem{Foss2003} M. Foss, Examples of the Lavrentiev phenomenon with continuous Sobolev exponent dependence, \emph{J. Convex Anal.} 10 (2003), 445--464.
+\bibitem{FHM2003} M. Foss, W. J. Hrusa, V. J. Mizel, The Lavrentiev gap phenomenon in nonlinear elasticity, \emph{Arch. Ration. Mech. Anal.} 167 (2003), 337--365.
+\bibitem{FHM2003b} M. Foss, W. J. Hrusa, V. J. Mizel, The Lavrentiev phenomenon in nonlinear elasticity, \emph{J. Elasticity} 72 (2003), 173--181.
+\bibitem{HK} M. Hor\'ak, M. Kru\v z\'\i k, Non-uniqueness of smooth equilibria for the pure displacement problem of strictly polyconvex elasticity on a ball, arXiv:2612.37925 (2026).
+\bibitem{MSZ} J. Mal\'y, D. Swanson, W. P. Ziemer, The co-area formula for Sobolev mappings, \emph{Trans. Amer. Math. Soc.} 355 (2003), 477--492.
+\bibitem{MarcusMizel} M. Marcus, V. J. Mizel, Transformations by functions in Sobolev spaces and lower semicontinuity for parametric variational problems, \emph{Bull. Amer. Math. Soc.} 79 (1973), 790--795.
+\bibitem{Milnor} J. Milnor, \emph{Singular Points of Complex Hypersurfaces}, Princeton University Press, 1968.
+\bibitem{MQY} S. M\"uller, T. Qi, B. S. Yan, On a new class of elastic deformations not allowing for cavitation, \emph{Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire} 11 (1994), 217--243.
+\bibitem{Palais} R. S. Palais, Extending diffeomorphisms, \emph{Proc. Amer. Math. Soc.} 11 (1960), 274--277.
+\bibitem{Rolfsen} D. Rolfsen, \emph{Knots and Links}, Publish or Perish, Berkeley, 1976.
+\end{thebibliography}
+\end{document}

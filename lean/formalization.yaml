@@ -1,0 +1,179 @@
+version: v0.4
+project:
+  name: >-
+    Failure of weak equilibrium and a Lavrentiev gap in nonlinear elasticity, given classical existence, degree,
+    coarea and extension theorems
+  description: >-
+    An admissible deformation is a map of finite energy with integrable values and integrable first weak derivatives, taken in its continuous representative on the closure, that agrees with the prescribed displacement at every boundary point.
+    Theorem 1.1 constructs a smooth bounded body diffeomorphic to a ball, with boundary displacement
+    extending to an orientation-preserving diffeomorphism, on which the minimum is attained.
+    For each admissible deformation with energy at most the minimum plus one the stress fails to be
+    locally integrable, a smooth compactly supported test gives a nonintegrable contraction,
+    the essential infimum of the Jacobian determinant is zero and the deformation fails to be
+    injective on the closure. The assumptions are W1 to W3 for p greater than 3, 2 less than q at most p
+    and 1/(q-2) at most s less than p/(p-2). Theorem 1.2 assumes W1 and W2 for p greater than 3,
+    1 less than q at most p and 1 at most s less than p/(p-2). It gives a strictly larger finite
+    infimum over admissible Lipschitz deformations, with common witnesses on the overlap.
+    The same four published inputs apply to the full model statement. For p greater than 3
+    and s positive, both densities satisfy the constitutive hypotheses and are invariant
+    under left and right rotations.
+    With the cofactor term the first result applies for 1/(p-2) at most s less than p/(p-2).
+    Without that term it applies for p greater than 3+sqrt(5) and 2/(p-4) at most s less than p/(p-2).
+    Both ranges are nonempty. The gap result holds for either density if p is greater than 3, 1 is at most s and s is less than p/(p-2).
+    The two three-dimensional theorems and the model cases use four explicit hypotheses
+    specializing Ball's existence theorem, the degree formula, vector coarea
+    and Palais's extension theorem.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AP, math.OC, math-ph]
+  msc2020: [74B20, 49K20, 74G65, 57K10]
+sources:
+- title: "A Knotted Dent Can Stop Elastic Energy Minimizers from Satisfying the Euler-Lagrange Equation"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25646631
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25646631
+  relationship: formalizes
+  note: "All versions. Theorem numbers and the claims here refer to version 1, DOI 10.5281/zenodo.25646632."
+- title: "Some open problems in elasticity"
+  authors: [J. M. Ball]
+  id: 10.1007/0-387-21791-6_1
+  type: paper
+  location: https://doi.org/10.1007/0-387-21791-6_1
+  relationship: background
+  note: "Theorem 2.1 with full boundary data for a smooth ball-like body and growth of order p greater than 3, taking the continuous representative of the minimizer."
+- title: "Degree Theory in Analysis and Applications"
+  authors: [I. Fonseca, W. Gangbo]
+  id: 10.1093/oso/9780198511960.001.0001
+  type: book
+  location: https://academic.oup.com/book/53990
+  relationship: background
+  note: "Chapter 2 (1995) on boundary invariance and constancy on components off the boundary image. The formula used is also given in the authors' 1995 paper below."
+- title: "Local invertibility of Sobolev functions"
+  authors: [I. Fonseca, W. Gangbo]
+  id: 10.1137/S0036141093257416
+  type: paper
+  location: https://doi.org/10.1137/S0036141093257416
+  relationship: background
+  note: "Section 2, Lemma 2.4(iii), formula (13), with excision to a finite union of balls for test functions supported off the boundary image."
+- title: "Convexity conditions and existence theorems in nonlinear elasticity"
+  authors: [J. M. Ball]
+  id: 10.1007/BF00279992
+  type: paper
+  location: https://doi.org/10.1007/BF00279992
+  relationship: background
+  note: "Theorem 7.6 in dimension two with full displacement and no loads, used for the separate planar example."
+- title: "Transformations by functions in Sobolev spaces and lower semicontinuity for parametric variational problems"
+  authors: [M. Marcus, V. J. Mizel]
+  id: 10.1090/S0002-9904-1973-13319-1
+  type: paper
+  location: https://doi.org/10.1090/S0002-9904-1973-13319-1
+  relationship: background
+  note: "Theorem 2 on change of variables, used for the separate multiplicity result."
+- title: "The coarea formula for Sobolev mappings"
+  authors: [J. Malý, D. Swanson, W. P. Ziemer]
+  id: "arXiv:math/0112008"
+  type: paper
+  location: https://arxiv.org/abs/math/0112008
+  relationship: background
+  note: "Theorem 1.1, formula (1.2), applied to one and two outputs. The guide describes the passage to nonnegative weights."
+- title: "Extending diffeomorphisms"
+  authors: [R. S. Palais]
+  id: 10.1090/S0002-9939-1960-0117741-0
+  type: paper
+  location: https://doi.org/10.1090/S0002-9939-1960-0117741-0
+  relationship: background
+  note: "Corollary 2 on pairs of differentiably embedded closed balls, applied on the three-sphere."
+- title: "Partial Differential Equations"
+  authors: [L. C. Evans]
+  id: 10.1090/gsm/019
+  type: book
+  location: https://doi.org/10.1090/gsm/019
+  relationship: background
+  note: "Section 5.6.2 on Morrey's inequality for supercritical Sobolev exponents."
+related_formalizations:
+- id: https://github.com/AxiomMath/RamanujanPetersson/commit/a539234407dd4fe77ed22fa54c9d6981c00fe5ec
+  relationship: builds-on
+  note: >-
+    Eight Tau Ceti modules from this revision supply the Weierstrass uniformization and addition theorems.
+    The proof here applies them to the trefoil fibre and constructs the elasticity counterexamples.
+- id: https://github.com/TauCetiProject/TauCeti/commit/12f052f135ad64b77f5eb238c44a85138a7b175d
+  relationship: builds-on
+  note: "Upstream Tau Ceti analysis modules in the AxiomMath version above."
+- id: https://github.com/TauCetiProject/TauCeti/commit/f0db0fdb27211d37c49fc67c79c7c23115698d2f
+  relationship: builds-on
+  note: "Upstream Tau Ceti algebraic geometry modules in the same AxiomMath version."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Failure of weak equilibrium and a Lavrentiev gap in nonlinear elasticity, given classical existence, degree,
+    coarea and extension theorems
+  abstract: >-
+    Given four published inputs, Theorem 1.1 constructs a smooth body and smooth displacement data
+    for each density with the stated hypotheses. Minimizers exist. For every admissible deformation
+    with energy at most the minimum plus one there is a compactly supported smooth test whose stress pairing is nonintegrable.
+    Theorem 1.2 gives an attained minimum strictly below the finite infimum over admissible Lipschitz deformations under its own
+    hypotheses. Two isotropic models realize the conclusions in the specified ranges.
+status:
+  scope: >-
+    Theorems 1.1 and 1.2, and the two explicit model applications of these theorems. The library proves the separate planar example of Proposition 3.1 given planar existence and scalar coarea.
+    The outside inputs are logical hypotheses. General Sobolev embedding and trace identification for the continuous representative convention are outside the comparison.
+    The proof constructs the trefoil map using a triangular period lattice and a winding obstruction,
+    and uses a single cylindrical cell in the sphere for the dent.
+    The auxiliary lemmas, Propositions 4.1 and 6.3, historical statements, supplementary equilibrium identities and Remark 7.1 are outside this comparison. The library proves both the closed-ball Morrey estimate and planar Jacobian invariance.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Sobolev maps use continuous representatives and distributional derivatives.
+    The non-homeomorphism conclusion is expressed as noninjectivity on the closure.
+    The non-roundness stated in the abstract is explicit. Separately from the comparison,
+    the library derives the supplementary equilibrium identities for minimizers of both models
+    given Ball's Theorem 2.3 (2002). Under the hypotheses of Theorem 1.1 the no-gap remark uses the degree formula, vector coarea
+    and Palais's theorem. The guide explains the alternate geometric construction.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Elastic
+  statements:
+  - source: "Theorem 1.1, including every admissible map of energy at most minimum plus one and the nonintegrable test pairing. Given Ball, degree, vector coarea and Palais."
+    lean: Elastic.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, with a strict finite gap, attainment and common witnesses in the overlap. Given the same four results."
+    lean: Elastic.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Given the same four published inputs, the two densities in the introduction satisfy W1, W2, W3 and rotation invariance for p greater than 3 and s positive. Theorem 1.1 applies for q=p with 1/(p-2) at most s less than p/(p-2), and for q=p/2 with p greater than 3+sqrt(5) and 2/(p-4) at most s less than p/(p-2). These two ranges are nonempty. Theorem 1.2 applies to both densities for p greater than 3 and 1 at most s less than p/(p-2)."
+    lean: Elastic.model_cases
+    module: RegistryChallenge
+    status: proved

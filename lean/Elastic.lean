@@ -1,0 +1,47 @@
+-- Copyright (C) Dave Goel 2026. Licensed under the Apache License, Version 2.0.
+module
+public import Elastic.Proposition31
+public import Elastic.Reduction
+public import Elastic.Coercivity
+public import Elastic.Selection
+public import Elastic.Noninjectivity
+public import Elastic.HexLattice
+public import Elastic.Collar
+public import Elastic.SmallCover
+public import Elastic.PinchPoint
+public import Elastic.Proper
+public import Elastic.RadialEnergy
+public import Elastic.GapGeometry
+public import Elastic.ArcLift
+public import Elastic.NoDisc
+public import Elastic.SectorBounds
+public import Elastic.Assembly
+public import Elastic.Gluing
+public import Elastic.HexRadius
+public import Elastic.SolidTorus
+public import Elastic.InsideOut
+public import Elastic.Scale
+public import Elastic.ChartEnergy
+public import Elastic.VoronoiFibre
+public import Elastic.FlatEnd
+public import Elastic.MakeExterior
+public import Elastic.GlobalEnergy
+public import Elastic.SphereAtlas
+public import Elastic.Rotating
+public import Elastic.TransferLongitude
+public import Elastic.Reference
+public import Elastic.Hemispheres
+public import Elastic.Barrel
+public import Elastic.Main
+public import Elastic.ModelStress
+public import Elastic.ModelGrowth
+public import Elastic.Examples
+public import Elastic.Preliminaries
+public import Elastic.StressProducts
+public import Elastic.Equilibrium
+public import Elastic.ClosedTube
+public import Elastic.Proposition41
+public import Elastic.Extensions
+public import Elastic.TranslatedDiscs
+
+@[expose] public section

@@ -1,17 +1,18 @@
-
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx,array}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
 \emergencystretch=1.5em
 \raggedbottom
 \hypersetup{
-  pdftitle={A Knotted Dent Can Stop Elastic Energy Minimizers from Satisfying the Euler-Lagrange Equation},
+  pdftitle={Ball's (2002) Elasticity Problems 5 and 6: 3D Minimizers Need Not Satisfy the Euler--Lagrange Equation},
   pdfauthor={Dave Goel}
 }
 
@@ -20,6 +21,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openquestion}[theorem]{Open Question}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -42,7 +44,7 @@
 \DeclareMathOperator{\essinf}{ess\,inf}
 \setlist[enumerate,1]{label=\textup{(\roman*)}}
 
-\title[Elastic Minimizers Need Not Satisfy the Euler--Lagrange Equation]{A Knotted Dent Can Stop Elastic Energy Minimizers from Satisfying the Euler--Lagrange Equation}
+\title[Ball's (2002) Problems 5 and 6 in 3D Elasticity]{Ball's (2002) Elasticity Problems 5 and 6: 3D Minimizers Need Not Satisfy the Euler--Lagrange Equation}
 \author{Dave Goel}
 \subjclass[2020]{Primary 74B20; Secondary 49K20, 74G65, 57K10}
 \keywords{nonlinear elasticity, energy minimizers, Euler--Lagrange equation, polyconvexity, Lavrentiev phenomenon, trefoil knot}
@@ -50,6 +52,7 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -58,12 +61,13 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-In nonlinear elasticity the stored energy $W(A)$ tends to infinity as $\det A\to0^+$, and it has been open whether energy minimizers satisfy the weak form of the equilibrium equations. This is Problem~5 in Ball's list of open problems in elasticity (2002). We answer it in the negative for the pure displacement problem in three dimensions and for a range of stored energies with polynomial growth in $A$ and $A^{-1}$. The body is diffeomorphic to a ball, but it is not a round ball, and the boundary data are smooth and extend to a diffeomorphism of the closed body onto its image. The examples include isotropic, frame-indifferent and polyconvex stored energies such as $W(A)=|A|^p+|\operatorname{cof} A|^p+(\det A)^{-s}$ with any $p>3$ and $\frac1{p-2}\le s<\frac p{p-2}$. Minimizers exist, but the Piola--Kirchhoff stress of every minimizer fails to be locally integrable, so for some test functions the integral in the weak equation does not exist as a finite Lebesgue integral. The Jacobian of a minimizer is not bounded away from zero, which answers Problem~6 of the same list in the negative, and no homeomorphism has energy close to the minimum. For $1\le s<\frac p{p-2}$ and bodies of the same kind, the infimum of the energy over Lipschitz deformations is strictly larger than the minimum, although all deformations of finite energy are continuous. The body is a ball with a knotted dent that almost closes up, and the boundary data untie the knot.\footnotemark[2]
+In three-dimensional nonlinear elasticity, the stored energy $W(A)$ blows up as $\det A\to0^+$ for $3\times3$ deformation gradients $A$, which can block the standard additive-variation argument. Problems~5 and~6 of Ball's list of open problems in elasticity (2002) ask whether energy minimizers satisfy the weak Euler--Lagrange equation and have Jacobian bounded away from zero. We answer both questions in the negative for the pure displacement problem on smooth domains that are diffeomorphic to a ball, though not round balls, with smooth boundary data extending to an orientation-preserving diffeomorphism. The examples cover a class of polyconvex stored energies with polynomial and inverse-determinant growth and stress-coercivity bounds, including the isotropic, frame-indifferent energies $W(A)=|A|^p+|\operatorname{cof} A|^p+(\det A)^{-s}$ for $p>3$ and $\frac1{p-2}\le s<\frac p{p-2}$, with $W=\infty$ for $\det A\le0$. Minimizers exist, but the Piola--Kirchhoff stress of every minimizer is not locally integrable, so for each minimizer there is a smooth compactly supported test field whose Euler--Lagrange integral does not exist as a finite Lebesgue integral. Every minimizer also has Jacobian essential infimum zero and has energy strictly below that of every admissible homeomorphism. For $1\le s<\frac p{p-2}$, the same bodies give a strict Lavrentiev gap between continuous finite-energy and Lipschitz admissible deformations. The body is a ball with a knotted dent that almost closes up, and the boundary data untie the knot.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/TCJXW.DVLGB}{mathpreprints.org/TCJXW.DVLGB} and \href{https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-26, 04:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25646632}{doi:10.5281/zenodo.25646632} (latest \href{https://doi.org/10.5281/zenodo.25646631}{25646631}) \textperiodcentered{} \href{https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/tree/v1}{GitHub v1}
-\item \textbf{2026-12-26, 10:05 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25653317}{doi:10.5281/zenodo.25653317} \textperiodcentered{} \href{https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/tree/v2}{GitHub v2}
+\item \textbf{2026-12-26, 10:05 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25653317}{doi:10.5281/zenodo.25653317} \textperiodcentered{} \href{https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://hexagonmath.org/2612.08329}{Hexagon 2612.08329}
+\item \textbf{2026-12-29, 02:35 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25735807}{doi:10.5281/zenodo.25735807} \textperiodcentered{} \href{https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/tree/v3}{GitHub v3}
 \end{itemize}}
 \footnotetext[2]{Lean 4 source: {\urlstyle{same}\footnotesize\url{https://github.com/david44hello/paper_elastic_minimizers_euler_lagrange/tree/main/lean}}}
 \setcounter{footnote}{2}
@@ -71,24 +75,51 @@ In nonlinear elasticity the stored energy $W(A)$ tends to infinity as $\det A\to
 \section{Introduction}\label{sec:intro}
 
 \subsection{The question}
-A homogeneous elastic body occupies a bounded Lipschitz domain $\Omega\subset\R^3$. A deformation $y\colon\Omega\to\R^3$ has the energy
+Let a homogeneous elastic body occupy a bounded Lipschitz domain $\Omega\subset\R^3$. Problems~5 and~6 of Ball's list \emph{Some Open Problems in Elasticity} \cite{Ball2002} ask whether global or local minimizers of the elastic energy must satisfy the weak Euler--Lagrange equation and have Jacobian bounded uniformly away from zero. Each deformation $y\colon\Omega\to\R^3$ has stored energy
 \[
 I(y)=\int_\Omega W(Dy(x))\dd x .
 \]
-The stored energy $W\ge0$ is $C^1$ on the matrices with positive determinant, $W(A)\to\infty$ as $\det A\to0^+$, and $W(A)=\infty$ if $\det A\le0$. For a given displacement $\bar y$ of the boundary, put
+Here the stored-energy function $W\ge0$ is $C^1$ on matrices with positive determinant, with $W(A)\to\infty$ as $\det A\to0^+$ and $W(A)=\infty$ if $\det A\le0$. For a prescribed boundary displacement $\bar y$, put
 \begin{equation}\label{eq:adm}
 \cA=\{\,y\in W^{1,1}(\Omega;\R^3): I(y)<\infty,\ y=\bar y\ \text{on }\partial\Omega\,\},
 \end{equation}
-where the boundary values are taken in the sense of traces. So $\det Dy>0$ almost everywhere for $y\in\cA$.
-If $W$ is polyconvex, that is, a convex function of $A$, its cofactor matrix $\cof A$ and $\det A$, and if it grows fast enough, then $I$ attains its minimum on $\cA$ as soon as $\cA$ is not empty. This is Ball's existence theorem \cite{Ball1977}. A minimizer should satisfy the weak form of the equilibrium equations
+where the boundary condition is understood in the sense of traces. Every $y\in\cA$ therefore has $\det Dy>0$ almost everywhere.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig1_exponent_regime.pdf}
+\caption{Status of Ball's (2002) Problems~5 and~6 and the three-dimensional Lavrentiev phenomenon in the $(p,s)$-plane for the model energy $W(A)=|A|^p+|\cof A|^p+(\det A)^{-s}$ on smooth ball-like domains under pure displacement with smooth boundary data extending to an orientation-preserving diffeomorphism. Panel~(a): prior to this work, Problems~5 and~6 were open throughout $p>3$, $s>0$; the dashed pale-red wedge marks the earlier Lavrentiev gap of Almi, Kr\"omer and Molchanova \cite{AKM} ($3<p<4$, $2<s<\frac{p}{p-2}$), proved on a two-piece body under the Ciarlet--Ne\v cas condition. Panel~(b): Theorem~\ref{thm:main} answers Problems~5 and~6 in the negative across the red band $\frac{1}{p-2}\le s<\frac{p}{p-2}$ (solid lower boundary inclusive, dashed upper boundary strict), and Theorem~\ref{thm:lav} yields a Lavrentiev gap on the hatched sub-band $1\le s<\frac{p}{p-2}$. On the sub-band $\frac{2}{p-4}\le s<\frac{p}{p-2}$ ($p>3+\sqrt{5}$, bounded below by the dash-dotted blue curve), Theorem~\ref{thm:main} also holds without the cofactor term ($W(A)=|A|^p+(\det A)^{-s}$).}
+\label{fig:phase}
+\end{figure}
+
+If $W$ is polyconvex, meaning a convex function of $A$, its cofactor matrix $\cof A$ and $\det A$, and satisfies suitable coercivity bounds, then $I$ attains its minimum on $\cA$ whenever $\cA$ is nonempty; this is Ball's existence theorem \cite{Ball1977}. A minimizer is expected to satisfy the weak form of the equilibrium equations,
 \begin{equation}\label{eq:EL}
-\int_\Omega DW(Dy):D\varphi\dd x=0\qquad\text{for all }\varphi\in C^\infty(\clos\Omega;\R^3)\text{ with }\varphi=0\text{ on }\partial\Omega .
+\int_\Omega DW(Dy):D\varphi\dd x=0\qquad\text{for all }\varphi\in C^\infty(\clos\Omega;\R^3)\text{ with }\varphi=0\text{ on }\partial\Omega ,
 \end{equation}
-Here $DW(Dy)$ is the Piola--Kirchhoff stress. But $W(Dy+\tau D\varphi)$ cannot be controlled by $W(Dy)$ where $\det Dy$ is small. Antman \cite{Antman1976} pointed out this difficulty and overcame it for one-dimensional problems. Ball \cite{Ball2002} asked:
+where $DW(Dy)$ is the Piola--Kirchhoff stress. Because $W(A)$ blows up as $\det A\to0^+$, we cannot control $W(Dy+\tau D\varphi)$ by $W(Dy)$ near points where $\det Dy$ is small. Antman \cite{Antman1976} pointed out this difficulty and overcame it for one-dimensional problems. In three dimensions, Ball \cite[Section~2.4]{Ball2002} asked:
 \begin{quote}
 \emph{Problem 5. Prove or disprove that, under reasonable growth conditions on $W$, global or suitably defined local minimizers of $I$ satisfy the weak form (2.4) of the Euler--Lagrange equation.}
 \end{quote}
-Equation (2.4) of \cite{Ball2002} is \eqref{eq:EL} if the displacement is prescribed on the whole boundary. Problem~6 asks the same for the bound $\det Dy\ge\eps>0$ almost everywhere.
+Equation~(2.4) of \cite{Ball2002} reduces to \eqref{eq:EL} for the pure displacement problem, where $y$ is prescribed on all of $\partial\Omega$. Right after, Problem~6 of \cite{Ball2002} asks whether minimizers satisfy the uniform Jacobian lower bound $\det Dy\ge\eps>0$ almost everywhere (equation~(2.19) of \cite{Ball2002}); together with $y\in W^{1,\infty}$, that bound would allow us to pass to the limit in additive variations.
+
+\begin{table}[t!]
+\centering
+\caption{Summary of previous results versus this paper for three-dimensional pure displacement problems with $W(A)=|A|^p+|\cof A|^p+(\det A)^{-s}$ ($p>3$, $s>0$) on smooth domains diffeomorphic to a ball with smooth boundary data extending to an orientation-preserving diffeomorphism.}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule
+\textbf{Question / Equation} & \textbf{Previously known ($3$D, $p>3$)} & \textbf{This paper (ball-like $\Omega$)} \\
+\midrule
+Existence of minimizers & Holds for $p>3$, $s>0$ \cite{Ball1977,MQY} & Holds (Theorem~\ref{thm:main}(i)) \\[3pt]
+Weak Euler--Lagrange \eqref{eq:EL} (Ball Problem~5) & Open for all $p>3$, $s>0$ \cite{Ball2002} & Fails for $\frac{1}{p-2}\le s<\frac{p}{p-2}$: $DW(Dy)\notin L^1_{\mathrm{loc}}$ (Theorem~\ref{thm:main}(ii)) \\[3pt]
+Uniform positivity $\det Dy\ge\eps$ (Ball Problem~6) & Open for all $p>3$, $s>0$ \cite{Ball2002} & Fails for $\frac{1}{p-2}\le s<\frac{p}{p-2}$: $\essinf\det Dy=0$; no near-minimal homeomorphism (Theorem~\ref{thm:main}(iii)) \\[3pt]
+Lavrentiev gap with continuous maps (Ball Problem~4) & Known in $2$D \cite{Foss2003,FHM2003,FHM2003b} and in $3$D on two pieces with Ciarlet--Ne\v cas ($3<p<4$, $2<s<\frac{p}{p-2}$) \cite{AKM} & Holds on a smooth ball-like body without an extra injectivity constraint for $p>3$, $1\le s<\frac{p}{p-2}$ (Theorem~\ref{thm:lav}) \\[3pt]
+Cauchy and energy--momentum equations \eqref{eq:EM} & Hold for model energies \cite{Ball1984,Ball2002} & Still hold for our minimizers while \eqref{eq:EL} fails \\[3pt]
+Remaining open regimes & --- & Round ball $B^3$; $s\ge\frac{p}{p-2}$ (and $0<s<\frac{1}{p-2}$ for Problem~5); $2\le p\le 3$ (neo-Hookean); small displacements \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Results}
 We use the following hypotheses, with exponents $p$, $q$, $s$ and constants $c_0,C_0>0$. Here $\bv{\cdot}$ is the Euclidean norm of a matrix, $A:B=\operatorname{tr}(A^TB)$, and $\cof A$ is the derivative of $\det$ at $A$, so $A^{-1}=(\cof A)^T/\det A$ if $\det A\ne0$. Sobolev maps with exponent larger than the dimension are always represented by their continuous representatives.
@@ -105,6 +136,8 @@ The model energies are
 W(A)=|A|^p+|\cof A|^p+(\det A)^{-s}\ \ (q=p),\qquad W(A)=|A|^p+(\det A)^{-s}\ \ (q=p/2)
 \end{equation}
 for $\det A>0$, and $W(A)=\infty$ for $\det A\le0$. They are isotropic, frame-indifferent and polyconvex. Both satisfy (W2), the second one because $|\cof A|\le|A|^2$. Both satisfy (W3): the derivative of $(\det A)^{-s}$ is $-s(\det A)^{-s-1}\cof A$, the derivative of $|A|^p$ is bounded by $C(1+|A|^p)$, and the derivative of $|\cof A|^p$, which occurs only in the first energy, is bounded by $C|\cof A|^{p-1}|A|\le C(|A|^p+|\cof A|^p)$.
+
+
 
 \begin{theorem}\label{thm:main}
 Let $p>3$, $2<q\le p$ and
@@ -131,7 +164,7 @@ Let $p>3$ and $1\le s<\frac p{p-2}$, and let $W$ satisfy \textup{(W1)} and \text
 If the hypotheses of Theorem~\textup{\ref{thm:main}} hold as well, then the same pair $\Omega$, $h$ can be used in both theorems.
 \end{theorem}
 
-All deformations in $\cA$ are continuous here, since $p>3$. Section~\ref{sec:plane} contains an elementary example in the plane, where the boundary data are the polynomial map $(x_1,x_1^2x_2)$ on a square. It shows the mechanism on one page. There $\bar y$ is not one-to-one, and to avoid this is the purpose of the knots.
+All deformations in $\cA$ are continuous here, since $p>3$. Figure~\ref{fig:phase} displays these exponent regimes in the $(p,s)$-plane, and Table~\ref{tab:summary} summarizes how Theorems~\ref{thm:main} and~\ref{thm:lav} compare with earlier results. Section~\ref{sec:plane} contains an elementary example in the plane, where the boundary data are the polynomial map $(x_1,x_1^2x_2)$ on a square. It shows the mechanism on one page. There $\bar y$ is not one-to-one, and to avoid this is the purpose of the knots.
 
 \subsection{Comments}
 \paragraph{Which equations remain.} Ball \cite{Ball1984}, \cite[Theorem~2.3]{Ball2002} showed that minimizers satisfy two other first-order conditions if $|DW(A)A^T|$ and $|A^TDW(A)|$, respectively, are bounded by $K(W(A)+1)$. They come from variations in the image and in the domain:
@@ -145,7 +178,7 @@ Here $\mathbf 1$ is the identity matrix, $\psi\in C^1(\R^3;\R^3)$ is bounded wit
 \paragraph{What is not claimed.} The body $\Omega$ is diffeomorphic to a ball, but it is not a round ball. Its shape depends on $W$. We say nothing about small boundary displacements. Theorem~\ref{thm:main} does not exclude that \eqref{eq:EL} holds for all minimizers if $W$ grows faster near $\det A=0$ or if other growth conditions are imposed.
 
 \subsection{Idea of the proof}
-Take a ball without a tube around a trefoil knot. There is a map $Y_0$ onto a ball without a tube around a round circle that is a diffeomorphism near the tube and has finite energy: it squeezes a surface to a curve (Section~\ref{sec:pinch}). Now open the tube by an angular gap of half-width $e$ and connect it to the outer sphere. The body becomes a ball with a knotted dent, and the boundary data of $Y_0$ extend to a diffeomorphism (Section~\ref{sec:bodies}). The map $Y_0$ still has bounded energy as $e\to0$. For a homeomorphism with these boundary values short arcs over the gap have long preimages, and we show that its energy tends to infinity as $e\to0$.
+Take a ball without a tube around a trefoil knot. There is a map $Y_0$ onto a ball without a tube around a round circle that is a diffeomorphism near the tube and has finite energy: it squeezes a surface to a curve (Section~\ref{sec:pinch}). Now open the tube by an angular gap of half-width $e$ and connect it to the outer sphere. Since the excised region is an embedded closed ball, the remaining body is diffeomorphic to a ball with a knotted dent, and the boundary data of $Y_0$ extend to a diffeomorphism (Section~\ref{sec:bodies}). The map $Y_0$ still has bounded energy as $e\to0$. For a homeomorphism with these boundary values short arcs over the gap have long preimages, and we show that its energy tends to infinity as $e\to0$.
 
 Let $y$ have low energy, and look at the flat discs that span the unknotted tube at different heights. For most of them the preimage of the part of the boundary over the gap is short. Let $D$ be one of these. If every point of $D$ were enclosed by arbitrarily small circles with short preimages, then one could construct an approximate lift of $D$: a map of a disc into the complement of the knot whose boundary is homotopic to a longitude. This is impossible, because the longitude of a trefoil is not contractible in the complement. So $D$ contains a point $z_*$ such that the preimages of all small circles that enclose $z_*$ have length at least $c$ (Section~\ref{sec:lift}). Sets of length at least $c$ are mapped into circles of length $2\pi\rho$, for all small $\rho$, and H\"older's inequality shows that $\int(\det Dy)^{-s-1}|\cof Dy|$ diverges (Section~\ref{sec:proof}).
 
@@ -155,7 +188,7 @@ We collect facts on continuous maps $Y\colon\R^3\to\R^3$ of the following kind.
 \begin{equation}\label{eq:classY}
 Y\in W^{1,p}_{\mathrm{loc}}(\R^3;\R^3),\ p>3,\quad \det DY>0\ \text{a.e.},\quad Y=\mathrm{id}\ \text{outside a ball }B .
 \end{equation}
-Such a map has Lusin's property (N), and the area formula holds \cite{MarcusMizel,MSZ}. It has degree $1$, so it is onto.
+Such a map has Lusin's property (N), and the area formula holds \cite{MSZ,MarcusMizel}. It has degree $1$, so it is onto.
 
 \begin{lemma}\label{lem:monotone}
 Let $Y$ be as in \eqref{eq:classY}.
@@ -170,7 +203,7 @@ Let $Y$ be as in \eqref{eq:classY}.
 (ii) $Y$ is proper and onto, so $Y^{-1}(S)$ is compact and not empty. First let $S=\{z\}$ and suppose $Y^{-1}(z)=F_1\cup F_2$ with disjoint nonempty compact sets. Choose disjoint bounded open sets $U_i\supset F_i$ and an open ball $b$ around $z$ with $Y^{-1}(\clos b)\subset U_1\cup U_2$. The degree $d_i$ of $Y$ on $U_i$ with respect to points of $b$ is constant, and $d_i|b|=\int_{U_i\cap Y^{-1}(b)}\det DY\dd x>0$, since $U_i\cap Y^{-1}(b)$ is open and not empty. So $d_i\ge1$ and $d_1+d_2\ge2$, but the degree of $Y$ is $1$. Hence preimages of points are connected. For general $S$ suppose $Y^{-1}(S)=F_1\cup F_2$ as before. The compact sets $Y(F_1)$, $Y(F_2)$ cover $S$, so they have a common point $z$. Then $Y^{-1}(z)$ meets $F_1$ and $F_2$ and is not connected, a contradiction.
 \end{proof}
 
-We write $\HH^1$ for the one-dimensional Hausdorff measure. A connected compact set $G$ satisfies $\diam G\le\HH^1(G)$. For $z'\in\R^2$ consider
+We write $\HH^1$ for the one-dimensional Hausdorff measure. A connected compact set $G$ satisfies $\diam G\le\HH^1(G)$. To integrate over horizontal circles centred at a pinch point in Sections~\ref{sec:lift} and~\ref{sec:proof}, we consider for $z'\in\R^2$ the cylindrical coordinate map
 \[
 \Psi_{z'}(x)=\bigl(Y_3(x),\,|(Y_1(x),Y_2(x))-z'|\bigr)\in\R^2,\qquad J_{z'}=|\nabla(\Psi_{z'})_1\times\nabla(\Psi_{z'})_2| .
 \]
@@ -195,6 +228,8 @@ Let $Y$ be as in \eqref{eq:classY}, $d=\det DY$, and let $\Omega\subset B$ be op
 \end{proof}
 
 \section{An elementary example in the plane}\label{sec:plane}
+
+Before turning to three dimensions, we give a one-page example in the plane where the non-injective boundary map $\bar y(x)=(x_1,x_1^2x_2)$ already drives the stress out of $L^1_{\mathrm{loc}}$.
 
 \begin{proposition}\label{prop:plane}
 Let $\Omega=(-1,1)^2$, $\bar y(x)=(x_1,x_1^2x_2)$ and $W(A)=|A|^p+(\det A)^{-s}$ for $2\times2$ matrices with $\det A>0$, and $W(A)=\infty$ if $\det A\le0$, where $p>2$ and $0<s<\frac12$. Let $I$ and $\cA$ be defined as in the introduction, for maps from $\Omega$ to $\R^2$. Then $I$ attains its minimum on $\cA$, and every $y\in\cA$ has the following properties.
@@ -233,6 +268,8 @@ Let $p>3$ and $0<s<\frac p{p-2}$. There are an open ball $B\supset N_0$, a compa
 \item $Y_0\in W^{1,p}_{\mathrm{loc}}$ and $\int_B\bigl(|DY_0|^p+|\cof DY_0|^p+(\det DY_0)^{-s}\bigr)\dd x<\infty$.
 \end{enumerate}
 \end{proposition}
+We first write the trefoil complement as the mapping torus of a once-punctured hexagonal torus, then turn the fibre inside out to collapse the mapping torus $Z$ of the hexagonal boundary graph onto a core curve $C$. Gluing the resulting solid torus to the knot tube recovers the $3$-sphere, and we finish by checking the $|DY_0|^p$, $|\cof DY_0|^p$ and $(\det DY_0)^{-s}$ bounds near $Z$.
+
 \begin{proof}
 \emph{Step 1: the complement of the trefoil.} Let $S=\{|u|^2+|v|^2=1\}\subset\mathbb C^2$ and $f(u,v)=u^2+v^3$. The trefoil knot is $K_1=S\cap\{f=0\}$ \cite{Milnor}. The flow
 \[
@@ -293,7 +330,14 @@ $\Omega_e$ and $\Omega'_e$ are bounded smooth domains diffeomorphic to a ball. $
 In $\R^3\cup\{\infty\}$ the complement of $\Omega'_e$ consists of the closed ball outside $B$, the tube around $\varkappa$ and the long piece of $N_0$. These are closed balls that are glued one after the other along discs. So the complement of $\Omega'_e$ is a smooth closed ball, and it does not meet $C$. So its preimage under $Y_0$, the complement of $\Omega_e$, is a smooth closed ball too. The closure of the complement of a smooth closed ball in the $3$-sphere is again a smooth closed ball, by the uniqueness of embedded balls \cite{Palais}. By the same theorem the restriction of $Y_0$ to the closed ball $(\R^3\cup\{\infty\})\setminus\Omega_e$ extends to an orientation-preserving diffeomorphism of the $3$-sphere. It maps $\clos{\Omega_e}$ onto $\clos{\Omega'_e}$, and we take its restriction as $h_e$. The last statement follows from (W2) and Proposition~\ref{prop:pinch}.
 \end{proof}
 
-Let $\cA_e$ be the class \eqref{eq:adm} for $\Omega_e$ and $\bar y_e$. Each $y\in\cA_e$ lies in $W^{1,p}$ by (W2). We always extend it by
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.94\textwidth]{fig2_knotted_dent_mechanism.pdf}
+\caption{The body $\Omega_e$ and the forced pinch (Sections~\ref{sec:bodies}--\ref{sec:lift}). Panel~(a): the reference body $\Omega_e=Y_0^{-1}(\Omega'_e)$ is a smooth ball-like domain with a trefoil-knotted dent joined to $\partial B$ by an exit tunnel and opened at a narrow gap of angular width $2e$. The longitude $Y_0^{-1}(c(t,r))$ (dashed inside the excised tube, solid green across the gap) is not contractible in $\R^3\setminus K$, and $Y_0$ collapses the branched surface $Z$ onto the closed curve $C$. Panel~(b): in the unknotted target $\Omega'_e$, the circle $c(t,r)$ stays inside the excised piece $N_0\cap\{|\phi|\ge e\}$ except on the short gap arc $g_e(t,r)$, while $C=Y_0(Z)$ is disjoint from $N_0$ and $\varkappa$. When $I(y)\le E$ and $0<e<e_0(E)$ (Proposition~\ref{prop:pinchpoint}), each height $t$ in a positive-measure set $T$ has a pinch point $z_*(t)\in D(t,r)$, not necessarily on $C$, such that every circle of radius $\rho<c$ enclosing $z_*(t)$ in $D(t,r)$ has preimage of length $\HH^1\ge c$ inside a compact subset $K_0\subset\Omega_e$.}
+\label{fig:dent}
+\end{figure}
+
+Figure~\ref{fig:dent} illustrates the reference body $\Omega_e$, the unknotted target $\Omega'_e$ and the spanning discs $D(t,r)$ used in Section~\ref{sec:lift}. Let $\cA_e$ be the class \eqref{eq:adm} for $\Omega_e$ and $\bar y_e$. Each $y\in\cA_e$ lies in $W^{1,p}$ by (W2). We always extend it by
 \begin{equation}\label{eq:ext}
 Y=y\ \text{in }\Omega_e,\qquad Y=Y_0\ \text{in }\R^3\setminus\Omega_e .
 \end{equation}
@@ -310,6 +354,8 @@ The traces of $y$ and $Y_0$ on $\partial\Omega_e$ agree, so $Y$ satisfies \eqref
 \end{proof}
 
 \section{Lifting a disc}\label{sec:lift}
+
+In this section we show that every low-energy deformation $y\in\cA_e$ has a pinch point $z_*\in D(t,r)$ around which all small circles have long preimages (Proposition~\ref{prop:pinchpoint}). We start with two lemmas: short preimages have small diameter (Lemma~\ref{lem:short}), and minimal covers of a round disc by small discs meet the boundary cleanly (Lemma~\ref{lem:discs}).
 
 \subsection{Short preimages have small diameter}
 \begin{lemma}\label{lem:short}
@@ -439,6 +485,45 @@ So $\beta'_{z'_j}(t,\rho)\ge C\rho^{-s}$ with $C>0$ independent of $j$, and $\in
 Let the hypotheses of Theorem~\ref{thm:main} hold. Without a gap, that is, for the body $B\setminus N$ and the data $Y_0|_{\partial(B\setminus N)}$, the same proof shows that $DW(Dy)\notin L^1_{\mathrm{loc}}$ for \emph{all} $y$ of finite energy with these boundary values. For a given $y$ take $E=I(y)+1$ in the proof of Proposition~\ref{prop:pinchpoint}. The whole circle $c(t,r)$ then lies in the part where $Y^{-1}=Y_0^{-1}$, so in Step~6 we have $\sigma=Y_0^{-1}$ on all of $c(t,r)$, and Steps~2 and~3 are not needed. This body is not a ball, and its boundary data do not extend to a homeomorphism of $\clos{B\setminus N}$ onto $\clos{B\setminus N_0}$. For together with $Y_0$ on the rest of $\R^3$ this would give a homeomorphism of $\R^3$ that maps the knot $K$ to the circle $U$.
 \end{remark}
 
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:main} and~\ref{thm:lav} show that a smooth domain and smooth embedded boundary data do not keep elastic minimizers injective, do not keep $\det Dy$ bounded away from zero, and do not make the Piola--Kirchhoff stress locally integrable. This happens even for isotropic, frame-indifferent, polyconvex energies that satisfy Ball's conditions for the Cauchy and energy--momentum equations \eqref{eq:EM}. Once the body has a knotted dent that nearly closes up, every low-energy map must squeeze a surface onto a curve, and the weak Euler--Lagrange equation \eqref{eq:EL} fails.
+
+For the first model energy $W(A)=|A|^p+|\cof A|^p+(\det A)^{-s}$ with $p>3$, both endpoints of the band $\frac{1}{p-2}\le s<\frac{p}{p-2}$ in Theorem~\ref{thm:main} are sharp for surface-to-curve pinching. Near the collapsed surface $Z$ in Proposition~\ref{prop:pinch}, the stretches of $Y_0$ behave like $\rho^{b-1}$, $\rho^b$ and $1$. Thus $|DY_0|^p$ and $|\cof DY_0|^p$ are integrable when $b>1-\frac1p$, while $(\det DY_0)^{-s}\asymp\rho^{-s(2b-1)}$ is integrable when $b<\frac12+\frac{1}{2s}$, and such a $b$ exists if and only if $s<\frac{p}{p-2}$. By the same check, the stress term $(\det DY_0)^{-s-1}|\cof DY_0|\asymp\rho^{-(s+1)(2b-1)+b-1}$ is integrable when $b<\frac{s+1}{2s+1}$, which meets $b>1-\frac1p$ if and only if $s<\frac{1}{p-2}$. Below we list four open questions that this construction leaves behind.
+
+\begin{conjecture}[Weak volume penalty]\label{conj:weak}
+Let $p>3$ and $0<s<\frac{1}{p-2}$, and let $W(A)=|A|^p+|\cof A|^p+(\det A)^{-s}$. For the smooth ball-like domains $\Omega_e$ and boundary data $\bar y_e$ of Section~\ref{sec:bodies} with $e>0$ sufficiently small, every minimizer $y$ of $I$ on $\cA_e$ satisfies $DW(Dy)\in L^1_{\mathrm{loc}}(\Omega_e)$ but still fails the weak Euler--Lagrange equation \eqref{eq:EL}, and the linear functional
+\[
+\varphi\longmapsto\int_{\Omega_e} DW(Dy):D\varphi\dd x
+\]
+defines a nonzero distributional reaction force supported on the set where $y$ fails to be locally injective.
+\end{conjecture}
+
+Proposition~\ref{prop:pinchpoint} already covers all $0<s<\frac{p}{p-2}$, so in the lower band $0<s<\frac{1}{p-2}$ every minimizer on $\Omega_e$ still pinches and is not a homeomorphism. Here the test map $Y_0$ has locally integrable stress, so the integral in \eqref{eq:EL} can stay finite without vanishing when a variation pulls the collapsed surface apart, much like the singular reaction forces in the one-dimensional examples of \cite{BallMizel1985}.
+
+\begin{openquestion}[Strong volume penalty]\label{oq:strong}
+For $W(A)=|A|^p+|\cof A|^p+(\det A)^{-s}$ with $p>3$ and $s\ge\frac{p}{p-2}$, must every minimizer $y\in\cA$ on a smooth bounded domain with smooth orientation-preserving embedded boundary data satisfy $\essinf_\Omega\det Dy>0$ and the weak Euler--Lagrange equation \eqref{eq:EL}? In the intermediate band $\frac{p}{p-2}\le s\le\frac{2p}{p-3}$, must every minimizer already be a homeomorphism?
+\end{openquestion}
+
+Once $s\ge\frac{p}{p-2}$, squeezing a surface onto a curve costs infinite energy. For an invertible map $y$ with image $\Omega'=y(\Omega)$, a formal change of variables gives
+\[
+\int_{\Omega'}|Dy^{-1}(z)|^r\dd z=\int_\Omega|\cof Dy|^r(\det Dy)^{1-r}\dd x .
+\]
+By H\"older's inequality, the right side is finite whenever $\frac{r}{p}+\frac{r-1}{s}\le1$, or $r\le\frac{p(s+1)}{p+s}$. Hence $r>2$ matches $s>\frac{p}{p-2}$, while $r>3$, where Sobolev embedding gives continuity of $y^{-1}$ in three dimensions, matches $s>\frac{2p}{p-3}$. For $s>\frac{2p}{p-3}$, Ball's global invertibility theorem \cite{Ball1981} already gives $y^{-1}\in W^{1,r}(\Omega')$ with $r>3$, so $y$ is a homeomorphism. Even there, we do not know whether $\essinf_\Omega\det Dy>0$ or \eqref{eq:EL} holds.
+
+\begin{openquestion}[The round ball]\label{oq:ball}
+Let $\Omega=B^3$ be the unit ball, and let $W$ be an isotropic, frame-indifferent, polyconvex stored energy of the form \eqref{eq:models} with $p>3$. Can there exist smooth boundary data $\bar y\colon\partial B^3\to\R^3$ extending to an orientation-preserving diffeomorphism of $\clos{B^3}$ such that a minimizer of $I$ on $\cA$ fails \eqref{eq:EL} or has $\essinf_{B^3}\det Dy=0$?
+\end{openquestion}
+
+Our domain $\Omega_e$ is diffeomorphic to $B^3$, but it is not convex and its gap width $e<e_0(E)$ depends on $W$. We do not know whether the knotted obstruction can be placed wholly in the boundary data $\bar y$ on a round ball, or whether convexity of $\Omega$ rules out pinching.
+
+\begin{openquestion}[Low growth and small boundary displacements]\label{oq:lowp}
+Do \eqref{eq:EL} and the bound $\essinf_\Omega\det Dy>0$ hold for energies in three dimensions with $2\le p\le3$, including the neo-Hookean case $p=2$, where finite-energy deformations need not be continuous and dipole or cavitation singularities occur \cite{BHMR}? And do they hold on a fixed smooth body for smooth pure displacement problems with sufficiently small boundary deformations?
+\end{openquestion}
+
+We use $p>3$ through Morrey's inequality and the monotonicity of continuous degree-$1$ maps (Lemma~\ref{lem:monotone}). Two main problems therefore stay open for Ball's Problems~5 and~6: extending this topological pinch to $2\le p\le3$, and proving a positive regularity theorem for small smooth boundary displacements on general smooth bodies.
+
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
@@ -446,6 +531,7 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 \bibitem{AKM} S. Almi, S. Kr\"omer, A. Molchanova, A new example for the Lavrentiev phenomenon in nonlinear elasticity, \emph{Z. Angew. Math. Phys.} 75 (2024), no.~1, Paper No.~2, 21~pp.; arXiv:2309.08288.
 \bibitem{Antman1976} S. S. Antman, Ordinary differential equations of nonlinear elasticity. II. Existence and regularity theory for conservative boundary value problems, \emph{Arch. Rational Mech. Anal.} 61 (1976), 353--393.
 \bibitem{Ball1977} J. M. Ball, Convexity conditions and existence theorems in nonlinear elasticity, \emph{Arch. Rational Mech. Anal.} 63 (1977), 337--403.
+\bibitem{Ball1981} J. M. Ball, Global invertibility of Sobolev functions and the interpenetration of matter, \emph{Proc. Roy. Soc. Edinburgh Sect. A} 88 (1981), 315--328.
 \bibitem{Ball1984} J. M. Ball, Minimizers and the Euler--Lagrange equations, in: \emph{Trends and Applications of Pure Mathematics to Mechanics (Palaiseau, 1983)}, Springer, Berlin, 1984, 1--4.
 \bibitem{Ball2002} J. M. Ball, Some open problems in elasticity, in: \emph{Geometry, Mechanics, and Dynamics}, Springer, New York, 2002, 3--59.
 \bibitem{BallMizel1985} J. M. Ball, V. J. Mizel, One-dimensional variational problems whose minimizers do not satisfy the Euler--Lagrange equation, \emph{Arch. Rational Mech. Anal.} 90 (1985), 325--388.
